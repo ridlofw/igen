@@ -46,3 +46,21 @@ Run penuh 1× (8 request), lalu uji ulang **hanya** `gemini-4-hydrogen` 1× kare
 - Insiden: user sempat menempel API key ke `.env.example` (file ter-commit). Tidak pernah ter-commit; file dipulihkan dengan `git restore`, key lama dicabut dan diganti key baru di `.env.local`. **Catatan:** `.env.local` saat ini berisi 2 baris `GEMINI_API_KEY` terisi; yang dipakai adalah baris **terakhir** (perilaku parser script & Next.js). Sebaiknya user menyisakan satu baris.
 
 **Status akhir S0:** ✅ semua Kriteria Selesai terpenuhi (dev+build lulus di path `!`, `/api/health` OK, hydrogen/flash-lite/decision OK, grounding dicatat, commit ada).
+
+---
+
+## S1 — Spike Ekspor Poster PNG — SELESAI 29 Nov 2026 ±22.00
+- **Dibuat/diubah:** `lib/fonts.ts` (12 font kurasi via `next/font/google`, `FONT_OPTIONS {id,label,cssVar,role,family,weights}`, `fontVariables`, `getFont()`, `fontVar()`), `app/layout.tsx` (semua variable font dipasang di `<html>`, `lang="id"`, title "RUPA"), `components/poster/PosterCanvas.tsx` (node asli 1080×1080 / 1080×1920, `size: "feed"|"story"`, tampil mengecil via `transform: scale()` di **pembungkus**, `ref` ke node asli), `components/poster/exportPng.ts` (`posterToPng(node, {size})`, `downloadDataUrl()`), `app/spike/page.tsx` + `public/spike/produk-contoh.jpg` (poster contoh Playfair Display + Lato + 1 foto, tombol "Unduh PNG", pratinjau hasil + ukuran, ganti foto).
+- **Hasil uji (browser, dev `:3100` dan produksi `build`+`start` `:3200`):** PNG feed **1080×1080**, story **1080×1920**, ±100 ms. Font benar pada panggilan **pertama** setelah muat ulang (tidak ada race panggilan pertama; panggilan ke-1 dan ke-2 identik piksel). Pembanding `skipFonts: true` menghasilkan font fallback (serif) → penyematan font memang bekerja. **Tidak perlu `next/og`/Satori.**
+- **Keputusan/deviasi dari plan:**
+  - Ekspor dilakukan di `components/poster/exportPng.ts` (bukan `lib/export.ts`) agar tetap di wilayah file S1. S5/S8 tinggal impor `posterToPng`.
+  - Urutan ekspor: `document.fonts.load()` untuk setiap kombinasi style/weight/family yang dipakai di node → `document.fonts.ready` → `img.decode()` → `getFontEmbedCSS(node)` → `toPng(node, { width, height, canvasWidth, canvasHeight, pixelRatio: 1, skipAutoScale: true, style: { transform: "none" }, fontEmbedCSS })`.
+  - Semua font brand `preload: false` (12 font tidak di-preload di tiap halaman).
+  - `id`/`label` font = string persis enum `HEADING_FONTS`/`BODY_FONTS` S2 (`"Playfair Display"`, `"Baloo 2"`, dst.). CSS variable: `--font-fraunces`, `--font-dm-sans`, `--font-baloo-2`, `--font-playfair-display`, `--font-lora`, `--font-bebas-neue`, `--font-nunito`, `--font-inter`, `--font-poppins`, `--font-lato`, `--font-work-sans`, `--font-montserrat`.
+  - Bobot font non-variabel: Lato 400/700, Poppins 400/600/700, Bebas Neue 400. Italic **tidak** dimuat (jangan pakai `font-style: italic` di poster; hasilnya italic sintetis).
+- **Masalah diketahui / jebakan:**
+  - ⚠️ **Jangan pakai opsi `preferredFontFormat` di html-to-image 1.11.13**: regex global (`lastIndex`) di `filterPreferredFontFormat` menghapus `src` sebagian `@font-face` → PNG keluar dengan Times. Ini terjadi di percobaan pertama S1.
+  - ⚠️ Di Next 16, nama `font-family` dari `next/font` **tidak di-hash** (mis. `"Playfair Display"`). Di laptop dev, **Playfair Display dan Bebas Neue terpasang di Windows**, jadi untuk dua font itu uji "tanpa font" bisa lolos palsu karena dipakai font sistem. Uji yang sah memakai font yang tidak terpasang (Lato, Fraunces): keduanya tersemat benar di PNG.
+  - `app/globals.css` (bawaan shadcn) berisi `--font-sans: var(--font-sans)` (merujuk diri sendiri) → font UI jatuh ke default browser (serif). Bukan cakupan S1; perbaiki di sesi UI (S3), mis. `--font-sans: var(--font-geist-sans)`.
+  - Uji unduh asli di **jendela incognito** perlu dilakukan user (sesi ini tidak mengklik unduh di browser).
+- **Catatan untuk sesi berikutnya:** S8 memakai `PosterCanvas` + `posterToPng`; pasang font lewat `fontVar(brand.headingFont)`. Pakai `<img>` biasa (bukan `next/image`) di dalam poster. `app/spike/` + `public/spike/` dihapus di S11. Halaman spike punya hook uji `window.__spikeExport({size, skipFonts})`. Konfigurasi preview dev/prod ada di `proyek/.claude/launch.json` (port 3100/3200; port 3000 dipakai proses lain di laptop ini).
