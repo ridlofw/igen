@@ -25,3 +25,24 @@ Catatan serah-terima antar sesi. **Tambahkan entri baru di bawah; jangan tulis u
 
 **Hasil `check-models`**
 - _(menunggu: user mengisi `.env.local`, lalu `node scripts/check-models.mjs` dijalankan 1×)_
+
+**Hasil `check-models` — 29 Nov 2026 (project AI Studio "rupa", free tier)**
+Run penuh 1× (8 request), lalu uji ulang **hanya** `gemini-4-hydrogen` 1× karena 503 sementara.
+
+| Peran | Model | Hasil | Waktu | Info |
+|---|---|---|---|---|
+| primary | `gemini-4-hydrogen` | ✅ OK (run ulang) | 12 dtk | run pertama: **503 "currently experiencing high demand"** (34 dtk, sudah termasuk retry otomatis SDK); run ulang tunggal OK |
+| primary fb #1 | `gemini-3.8-flash` | ✅ OK | **±18 menit** | jawaban benar, tapi sangat lambat (kemungkinan retry/backoff SDK pada 503/429) |
+| primary fb #2 | `gemini-3.6-flash` | ✅ OK | 4 dtk | |
+| workhorse | `gemini-3.5-flash-lite` | ✅ OK | 3 dtk | |
+| workhorse fb | `gemini-3.1-flash-lite` | ✅ OK | 4 dtk | |
+| decision | `gemini-decision-1` | ✅ OK | 0,4 dtk | noul=0.99, confidence=0.99 |
+| tts | `gemini-3.8-flash-lite-tts` | ✅ OK | 7 dtk | audio WAV ±44 KB |
+| grounding | `gemini-2.5-flash-lite` + `google_search` | ✅ OK | 6 dtk | `google_search_call` ada, 3 `url_citation` → **grounding berfungsi; `MODEL_GROUNDING` tetap diisi** |
+
+- `/api/health` dengan `.env.local` → `{"ok":true,"mode":"mock"}` ✅
+- **Pelajaran untuk S2 (`lib/gemini.ts`):** model premium bisa 503 saat ramai, dan SDK default mencoba ulang hingga **5× dengan backoff** (`HttpRetryOptions`, delay maks 60 dtk) sehingga satu panggilan bisa makan belasan menit. Atur batas waktu + jumlah retry secara eksplisit (cek opsi `timeout`/`maxRetries` per-request di typings `@google/genai`), lalu lompat ke fallback berikutnya alih-alih menunggu. Ini memperkuat aturan fallback berantai di Bagian 6.2.
+- `check-models.mjs` kini menerima argumen nama model untuk uji ulang tertentu: `node scripts/check-models.mjs gemini-4-hydrogen`.
+- Insiden: user sempat menempel API key ke `.env.example` (file ter-commit). Tidak pernah ter-commit; file dipulihkan dengan `git restore`, key lama dicabut dan diganti key baru di `.env.local`. **Catatan:** `.env.local` saat ini berisi 2 baris `GEMINI_API_KEY` terisi; yang dipakai adalah baris **terakhir** (perilaku parser script & Next.js). Sebaiknya user menyisakan satu baris.
+
+**Status akhir S0:** ✅ semua Kriteria Selesai terpenuhi (dev+build lulus di path `!`, `/api/health` OK, hydrogen/flash-lite/decision OK, grounding dicatat, commit ada).

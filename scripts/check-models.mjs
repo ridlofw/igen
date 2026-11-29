@@ -2,7 +2,8 @@
 // S0 — cek akses model Gemini untuk project RUPA.
 // Membaca .env.local, mengirim 1 request kecil ke setiap model di .env (Bagian 6.5),
 // lalu mencetak tabel OK/GAGAL + pesan error. Jalankan seperlunya saja (±8 request).
-// Pemakaian: node scripts/check-models.mjs
+// Pemakaian: node scripts/check-models.mjs [model ...]   (tanpa argumen = semua model)
+// Catatan: SDK otomatis mencoba ulang (default 5×, backoff) pada 429/503, jadi satu baris bisa lama.
 //
 // Sintaks mengikuti docs resmi AI Studio (dicek 29 Nov 2026):
 //   interactions-overview.md, decisions-api.md, google-search.md, speech-generation.md
@@ -121,10 +122,18 @@ if (env.MODEL_TTS) tests.push({ role: "tts", model: env.MODEL_TTS, run: testTts 
 if (env.MODEL_GROUNDING)
   tests.push({ role: "grounding", model: env.MODEL_GROUNDING + " +google_search", rawModel: env.MODEL_GROUNDING, run: testGrounding });
 
-console.log(`Cek ${tests.length} model (1 request per model)…\n`);
+// Opsional: batasi ke model tertentu, mis. `node scripts/check-models.mjs gemini-4-hydrogen`
+const only = process.argv.slice(2);
+const selected = only.length ? tests.filter((t) => only.includes(t.rawModel ?? t.model)) : tests;
+if (!selected.length) {
+  console.error(`✗ Tidak ada model yang cocok dengan: ${only.join(", ")}`);
+  process.exit(1);
+}
+
+console.log(`Cek ${selected.length} model (1 request per model)…\n`);
 
 const rows = [];
-for (const t of tests) {
+for (const t of selected) {
   const started = Date.now();
   try {
     const res = await t.run(t.rawModel ?? t.model);
