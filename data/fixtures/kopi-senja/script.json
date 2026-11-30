@@ -1,0 +1,45 @@
+{
+  "title": "Seduh Pagi, Antar Senja",
+  "platform": "tiktok",
+  "totalDurationSec": 30,
+  "hook": "Kopi yang kamu minum sore ini, mulainya jam 6 pagi.",
+  "scenes": [
+    {
+      "order": 1,
+      "durationSec": 4,
+      "visual": "Close-up jam dinding menunjukkan pukul 06.00, tangan menyalakan kompor",
+      "voiceOver": "Kopi yang kamu minum sore ini, mulainya jam 6 pagi.",
+      "onScreenText": "06.00"
+    },
+    {
+      "order": 2,
+      "durationSec": 7,
+      "visual": "Gula aren dipotong dan dicairkan di panci, uap mengepul",
+      "voiceOver": "Gula arennya asli dari Banjarnegara, kami cairkan sendiri.",
+      "onScreenText": "Aren asli, bukan sirup"
+    },
+    {
+      "order": 3,
+      "durationSec": 7,
+      "visual": "Kopi diseduh lalu dituang ke botol 250 ml satu per satu",
+      "voiceOver": "Diseduh pagi, dibotolkan hari itu juga.",
+      "onScreenText": "Seduh pagi"
+    },
+    {
+      "order": 4,
+      "durationSec": 6,
+      "visual": "Kurir berangkat membawa tas berisi botol, langit mulai oranye",
+      "voiceOver": "Sore harinya, kami antar ke kamu.",
+      "onScreenText": "Antar senja"
+    },
+    {
+      "order": 5,
+      "durationSec": 6,
+      "visual": "Pembeli membuka botol di teras sambil tersenyum, logo Kopi Senja muncul",
+      "voiceOver": "Pesan sebelum jam 3, kopimu sampai pas senja.",
+      "onScreenText": "Order sebelum jam 3 • link di bio"
+    }
+  ],
+  "cta": "Pesan sebelum jam 3 lewat link di bio.",
+  "musicSuggestion": "Akustik gitar santai, tempo pelan"
+}

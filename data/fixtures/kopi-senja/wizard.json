@@ -1,0 +1,18 @@
+{
+  "businessName": "Kopi Senja",
+  "mainProduct": "Kopi susu gula aren literan dan es kopi botolan 250 ml",
+  "priceRange": "menengah",
+  "audience": {
+    "ages": ["18-24", "25-34"],
+    "gender": "semua",
+    "area": "kota",
+    "segments": ["mahasiswa", "pekerja"]
+  },
+  "personality": ["Hangat", "Santai", "Tulus"],
+  "mood": "Hangat & Rumahan",
+  "baseColorHex": null,
+  "inspiration": "Suka gaya kedai kopi kekinian yang dekat dengan anak muda, tapi ingin lebih personal",
+  "language": "santai",
+  "platforms": ["instagram", "tiktok"],
+  "differentiator": "Gula aren asli dari petani Banjarnegara, kopi diseduh tiap pagi, diantar sore hari"
+}

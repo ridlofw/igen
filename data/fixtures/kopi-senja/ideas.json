@@ -1,0 +1,58 @@
+{
+  "ideas": [
+    {
+      "title": "Sehari bersama gula aren",
+      "hook": "Ini alasan kopi kami warnanya lebih gelap.",
+      "angle": "Cerita proses gula aren dari petani Banjarnegara sampai ke botol",
+      "format": "reels",
+      "platform": "instagram",
+      "trendOrMoment": "Format 'a day in the life'",
+      "why": "Menonjolkan pembeda utama (aren asli) dengan cara yang hangat dan jujur."
+    },
+    {
+      "title": "Tebak harga kopi literan",
+      "hook": "Satu liter kopi susu aren, menurutmu berapa?",
+      "angle": "Kuis harga untuk menunjukkan paket literan lebih hemat",
+      "format": "tiktok_video",
+      "platform": "tiktok",
+      "trendOrMoment": "Tren 'tebak harga'",
+      "why": "Mengundang komentar dan cocok untuk mahasiswa yang mencari stok hemat."
+    },
+    {
+      "title": "Jam senja paling capek",
+      "hook": "Jam berapa kamu paling butuh kopi?",
+      "angle": "Polling ringan tentang jam lelah, ditutup dengan info pengantaran sore",
+      "format": "story",
+      "platform": "instagram",
+      "trendOrMoment": "",
+      "why": "Membangun kedekatan sesuai tone hangat dan memperkenalkan jam antar."
+    },
+    {
+      "title": "Paket patungan kos",
+      "hook": "Patungan 5 orang, masing-masing cuma segini.",
+      "angle": "Hitung-hitungan patungan kopi literan untuk anak kos",
+      "format": "carousel",
+      "platform": "instagram",
+      "trendOrMoment": "Awal semester",
+      "why": "Menjawab kebutuhan persona mahasiswa akan stok kopi yang hemat."
+    },
+    {
+      "title": "Seduh pagi, antar senja",
+      "hook": "Dari jam 6 pagi sampai jam 5 sore, ini perjalanan kopimu.",
+      "angle": "Timelapse proses seduh sampai kurir berangkat",
+      "format": "reels",
+      "platform": "instagram",
+      "trendOrMoment": "Format timelapse",
+      "why": "Membuktikan klaim 'diseduh tiap pagi' secara visual."
+    },
+    {
+      "title": "Kopi pengganti curhat",
+      "hook": "Kalau kopi ini bisa ngomong, dia bakal bilang…",
+      "angle": "Konten lucu ringan tentang capeknya kerja dan kuliah",
+      "format": "tiktok_video",
+      "platform": "tiktok",
+      "trendOrMoment": "Tren POV",
+      "why": "Menjangkau anak muda di TikTok tanpa keluar dari tone yang hangat."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "answers": {
+    "tone_match": {
+      "type": "score",
+      "score": 3.42,
+      "probabilities": { "0": 0.01, "1": 0.02, "2": 0.08, "3": 0.34, "4": 0.55 },
+      "confidence": 0.55
+    },
+    "persona_fit": {
+      "type": "score",
+      "score": 3.05,
+      "probabilities": { "0": 0.01, "1": 0.04, "2": 0.15, "3": 0.5, "4": 0.3 },
+      "confidence": 0.5
+    },
+    "has_clear_cta": { "type": "noul", "noul": 0.96, "confidence": 0.96 },
+    "language_style": {
+      "type": "choice",
+      "choice": "santai",
+      "probabilities": { "campur_daerah": 0.03, "formal": 0.05, "gaul": 0.12, "santai": 0.8 },
+      "confidence": 0.8
+    }
+  }
+}

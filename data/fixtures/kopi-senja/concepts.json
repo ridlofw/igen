@@ -1,0 +1,46 @@
+{
+  "concepts": [
+    {
+      "conceptName": "Teman Pulang Kerja",
+      "oneLiner": "Kopi susu hangat yang menemani momen santai setelah hari yang panjang.",
+      "mood": "Hangat & Rumahan",
+      "headingFont": "Fraunces",
+      "bodyFont": "Nunito",
+      "baseColorHex": "#8b5a2b",
+      "toneAdjectives": [
+        "Hangat",
+        "Santai",
+        "Tulus"
+      ],
+      "tagline": "Jeda manis di ujung hari"
+    },
+    {
+      "conceptName": "Gula Aren Jujur",
+      "oneLiner": "Brand yang bangga pada bahan asli dan cerita petani di balik setiap botol.",
+      "mood": "Natural & Organik",
+      "headingFont": "Lora",
+      "bodyFont": "Work Sans",
+      "baseColorHex": "#6b7f3a",
+      "toneAdjectives": [
+        "Jujur",
+        "Tenang",
+        "Berwawasan"
+      ],
+      "tagline": "Manisnya dari petani, bukan pabrik"
+    },
+    {
+      "conceptName": "Senja Seru",
+      "oneLiner": "Kopi botolan yang ceria dan gampang dibagikan untuk tongkrongan anak muda.",
+      "mood": "Ceria & Colorful",
+      "headingFont": "Baloo 2",
+      "bodyFont": "Poppins",
+      "baseColorHex": "#f28c28",
+      "toneAdjectives": [
+        "Ceria",
+        "Lucu",
+        "Akrab"
+      ],
+      "tagline": "Ngopi rame, senja rame"
+    }
+  ]
+}

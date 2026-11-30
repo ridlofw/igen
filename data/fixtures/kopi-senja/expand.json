@@ -1,0 +1,110 @@
+{
+  "mood": "Hangat & Rumahan",
+  "strategy": {
+    "positioning": "Untuk mahasiswa dan pekerja kota yang butuh jeda sore, Kopi Senja adalah kopi susu gula aren rumahan yang diseduh tiap pagi dan diantar tepat saat senja.",
+    "valueProposition": "Rasa kopi rumahan dengan gula aren asli, sampai di tanganmu sore hari tanpa harus antre.",
+    "personas": [
+      {
+        "name": "Dimas si pekerja kantoran",
+        "age": "25-30 tahun",
+        "occupation": "Staf administrasi",
+        "description": "Pulang kerja jam lima, capek, ingin sesuatu yang manis dan hangat sebelum lanjut urusan rumah. Sering pesan lewat Instagram.",
+        "needs": [
+          "Kopi enak tanpa antre",
+          "Harga masuk akal untuk tiap hari",
+          "Pengantaran tepat waktu"
+        ],
+        "channels": [
+          "Instagram Story",
+          "WhatsApp"
+        ]
+      },
+      {
+        "name": "Salsa si mahasiswi",
+        "age": "19-22 tahun",
+        "occupation": "Mahasiswi semester akhir",
+        "description": "Mengerjakan skripsi sampai malam dan suka stok kopi literan di kos. Senang konten yang lucu dan jujur.",
+        "needs": [
+          "Stok kopi hemat",
+          "Rasa yang tidak bikin eneg",
+          "Bisa patungan dengan teman kos"
+        ],
+        "channels": [
+          "TikTok",
+          "Instagram Reels"
+        ]
+      }
+    ],
+    "archetype": "Caregiver",
+    "archetypeReason": "Kopi Senja hadir seperti teman yang memperhatikan: menyiapkan kopi dan mengantarnya saat kamu lelah."
+  },
+  "verbal": {
+    "toneAdjectives": [
+      "Hangat",
+      "Santai",
+      "Tulus"
+    ],
+    "toneExplanation": "Bicara seperti teman dekat yang peduli: menyapa, menanyakan kabar, tidak memaksa beli.",
+    "taglines": [
+      "Jeda manis di ujung hari",
+      "Senjamu, kopimu",
+      "Pulang, lalu ngopi dulu"
+    ],
+    "wordsToUse": [
+      "jeda",
+      "pulang",
+      "hangat",
+      "seduh",
+      "kamu"
+    ],
+    "wordsToAvoid": [
+      "termurah",
+      "promo gila",
+      "wajib beli",
+      "anda",
+      "viral banget"
+    ],
+    "hashtags": [
+      "#KopiSenja",
+      "#JedaSenja",
+      "#KopiSusuGulaAren",
+      "#KopiLiteran",
+      "#NgopiSore",
+      "#UMKMKopi"
+    ],
+    "doExamples": [
+      "Capek ya hari ini? Sini, kopimu sudah kami seduh dari pagi.",
+      "Gula arennya asli dari Banjarnegara, manisnya pelan-pelan.",
+      "Pesan sebelum jam 3, kopimu sampai pas senja."
+    ],
+    "dontExamples": [
+      "BURUAN BELI SEKARANG JUGA!!!",
+      "Kopi termurah se-Indonesia, pesaing lewat!",
+      "Anda wajib mencoba produk unggulan kami."
+    ]
+  },
+  "visual": {
+    "baseColorHex": "#8b5a2b",
+    "headingFont": "Fraunces",
+    "bodyFont": "Nunito",
+    "photoStyle": "lifestyle natural",
+    "graphicElements": [
+      "garis tangan tipis",
+      "ilustrasi matahari terbenam",
+      "tekstur kertas",
+      "stiker bulat"
+    ]
+  },
+  "rules": {
+    "visualDo": [
+      "Pakai cahaya sore yang hangat di foto",
+      "Tampilkan tangan yang memegang botol untuk kesan personal",
+      "Sisakan ruang kosong di sekitar teks"
+    ],
+    "visualDont": [
+      "Jangan memakai warna neon",
+      "Jangan menumpuk lebih dari dua font",
+      "Jangan memakai foto stok yang tidak terlihat seperti produk asli"
+    ]
+  }
+}

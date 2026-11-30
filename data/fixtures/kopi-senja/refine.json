@@ -1,0 +1,37 @@
+{
+  "summary": "Tagline dibuat lebih pendek dan contoh kalimat disesuaikan supaya lebih akrab untuk mahasiswa.",
+  "strategy": {
+    "positioning": "Untuk mahasiswa dan pekerja kota yang butuh jeda sore, Kopi Senja adalah kopi susu gula aren rumahan yang diantar tepat saat senja.",
+    "valueProposition": "Kopi rumahan dengan gula aren asli, sampai sore hari tanpa antre.",
+    "personas": [
+      {
+        "name": "Dimas si pekerja kantoran",
+        "age": "25-30 tahun",
+        "occupation": "Staf administrasi",
+        "description": "Pulang kerja jam lima, ingin sesuatu yang manis dan hangat. Sering pesan lewat Instagram.",
+        "needs": ["Kopi enak tanpa antre", "Harga masuk akal", "Pengantaran tepat waktu"],
+        "channels": ["Instagram Story", "WhatsApp"]
+      }
+    ],
+    "archetype": "Caregiver",
+    "archetypeReason": "Hadir seperti teman yang menyiapkan kopi saat kamu lelah."
+  },
+  "verbal": {
+    "toneAdjectives": ["Hangat", "Santai", "Tulus"],
+    "toneExplanation": "Seperti teman dekat yang peduli: menyapa dulu, baru menawarkan.",
+    "taglines": ["Jeda manis sore ini", "Senjamu, kopimu", "Pulang, ngopi dulu"],
+    "wordsToUse": ["jeda", "pulang", "hangat", "seduh", "kamu"],
+    "wordsToAvoid": ["termurah", "promo gila", "wajib beli", "anda"],
+    "hashtags": ["#KopiSenja", "#JedaSenja", "#KopiSusuGulaAren", "#NgopiSore"],
+    "doExamples": [
+      "Skripsi aman? Kopinya biar kami yang urus.",
+      "Pesan sebelum jam 3, sampai pas senja.",
+      "Gula arennya asli, manisnya pelan-pelan."
+    ],
+    "dontExamples": ["BURUAN BELI!!!", "Anda wajib mencoba produk kami.", "Kopi termurah se-Indonesia!"]
+  },
+  "rules": {
+    "visualDo": ["Pakai cahaya sore yang hangat", "Tampilkan tangan memegang botol", "Sisakan ruang kosong di sekitar teks"],
+    "visualDont": ["Jangan memakai warna neon", "Jangan menumpuk lebih dari dua font", "Jangan memakai foto stok"]
+  }
+}
