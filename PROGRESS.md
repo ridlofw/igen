@@ -208,3 +208,31 @@ Docs resmi `decisions-api.md` dibaca ulang 30 Nov 2026 sebelum menulis kode skor
   - S9: `CREDIT_COST.script` (2) / `voiceover` (3) sudah ada.
   - S10: `CREDIT_COST` sudah mewadahi 5.2; kredit masih hanya di localStorage.
   - S11: uji live S7 memakai ±7 request; sisa kuota workhorse/decision praktis tidak terpengaruh.
+
+---
+
+## S8 — Poster Studio — SELESAI 30 Nov 2026
+- **Dibuat**
+  - `lib/poster.ts` (kode murni, tanpa import font → bisa diuji di Node): template/mode, `TEXT_LIMITS` (headline 70, subteks 120, CTA 28 karakter), `cleanText`, `defaultTexts` (3 teks awal dari tagline brand, bukan AI), `posterLayout` (margin 80 px = 7,4%; story: zona aman 200 px atas / 240 px bawah; watermark 100 px SELALU di luar frame), `posterColors` (kontras ≥ 4,5 untuk semua pasangan teks/latar, accent untuk CTA + bingkai bila accent ≈ latar), `buildImagePrompt`, `posterFilename`, simpan/baca ide (`rupa-last-ideas`).
+  - `components/poster/`: `shared.tsx` (`PosterText` = teks auto-fit + contentEditable, `Mark` logo/wordmark, `CtaBadge`, `Watermark`, `Frame`), `PosterPromo|PosterQuote|PosterProduct.tsx` (props `{brand, palette, size, headline, subtext, cta, productImage?, logo?, watermark}` + `ref`, `displayWidth`, `onChange`, `onOverflow`), `PosterView.tsx`, `image.ts` (baca foto/logo → data URL, diperkecil; TIDAK ke localStorage).
+  - `components/studio/PosterStudio.tsx` + `app/studio/poster/page.tsx`: pilih ide / tulis topik, tujuan, platform, template (Campur 3 gaya / Promo / Kutipan / Produk), ukuran feed/story, foto produk, logo, "Buat 3 variasi", 3 poster berdampingan, teks diketik langsung di poster, "Unduh PNG" per poster, "Salin prompt gambar AI".
+  - `lib/poster.test.ts` (80 test, termasuk kontras 6 mood × 12 warna dasar × 3 template).
+- **Diubah (file sesi lain, minimal)**: `components/studio/IdeasStudio.tsx` (simpan ide ke localStorage setelah "Cari ide" + tombol "Buat poster" per kartu → `/studio/poster?idea=N`), `components/brand/BrandEditor.tsx` (tautan "Poster Studio").
+- **Keputusan**
+  - **Sumber ide**: ide S7 tadinya hanya state React. Bentuk state Zustand TIDAK diubah; ide disimpan di kunci localStorage terpisah `rupa-last-ideas` (per brand, ide terakhir), dibaca halaman poster. Tanpa ide tersimpan → mode "Tulis sendiri".
+  - Poster dirender kode; ekspor lewat `posterToPng` S1/S5 apa adanya. Watermark di dalam node (paket Gratis, `needsWatermark`).
+  - **Teks tidak pernah dipotong**: font DIKECILKAN (binary search, ukuran asli 1080 px) sampai muat; kata tidak dipecah kecuali satu kata pun tak muat di ukuran minimum. Diukur ulang saat teks berubah & setelah font selesai dimuat. Bila tetap tak muat → peringatan merah di bawah poster (praktis tak terjadi karena batas karakter).
+  - **Tidak ada teks di atas foto** (kontras terhadap foto tak bisa dijamin): Produk = foto di atas + panel datar untuk teks; logo/wordmark di dalam tile solid. Tanpa foto → grafis dari palet.
+  - **Kredit** (pola S4/S7): "Buat 3 variasi" = `CREDIT_COST.headlines` (1), dipotong di client setelah hasil live/mock; `fallback` tampil sebagai contoh + banner dan GRATIS. Teks awal (dari tagline) tampil tanpa AI dan gratis. Mengetik teks sendiri gratis.
+  - Foto & logo hanya di memori halaman (hilang saat reload).
+- **Hasil uji (browser, dev :3100, AI_MODE=mock; brand Kopi Senja)**
+  - **3 PNG terunduh** (anchor `download` disadap): feed 3× **1080×1080** dan story 3× **1080×1920**, nama `kopi-senja-poster-N-<template>-<ukuran>.png`, isi berbeda; PNG diperiksa visual (Fraunces + Nunito = font tak terpasang di Windows → tersemat benar; foto & watermark tampil).
+  - **Uji teks terburuk** (headline 62 karakter berisi kata 16 huruf, subteks 113 karakter, CTA 28 karakter) lewat contentEditable untuk **6 pasangan font kurasi × feed & story × 3 template × watermark nyala/mati** (nama brand panjang 40 karakter untuk Bebas Neue): per elemen teks tidak ada scroll>client, kotak teks di dalam margin 80 px & frame/zona aman, di atas watermark, tidak saling tumpang tindih, tanpa peringatan "terlalu panjang", tanpa kata terpecah. 0 kegagalan.
+  - "Buat 3 variasi" (mock): 3 headline Kopi Senja, banner "Mode contoh", kredit 6→5. Alur Studio Konten → "Buat poster" memilih ide yang benar (`?idea=2`). Mobile 375 px: tanpa scroll horizontal. `tsc`, lint, build, vitest 231/231 lulus.
+- **BELUM diuji / catatan jujur**
+  - Mode **live** (`headlineVariants` asli) tidak dijalankan di S8 (hemat kuota); route + prompt sudah teruji live di S7.
+  - Unduh lewat dialog "Simpan sebagai" browser sungguhan tidak diklik manual (anchor disadap, seperti S5); unggah foto lewat dialog file sungguhan juga disimulasikan (File disuntik ke input).
+  - Panel browser pane tersembunyi saat uji → frame hanya tergambar saat screenshot diambil; ini perilaku pane, bukan bug aplikasi.
+  - Pre-existing (bukan S8): di localStorage lama yang berisi `wizardDraft` kosong, `/wizard` crash ("reading length", `Wizard.tsx` Counter). Dihindari dengan tidak membuka wizard.
+  - Tidak ada tombol "unduh ketiganya sekaligus" (browser sering memblokir unduhan beruntun).
+- **Catatan untuk sesi berikutnya**: S9 boleh memakai pola yang sama (`rupa-last-ideas` untuk ide, `PosterText` bukan untuk video). S10: `/pricing` belum ada. S11: `app/spike/` + `public/spike/` dihapus; `produk-contoh.jpg` dipakai uji S8.

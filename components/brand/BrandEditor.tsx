@@ -3,7 +3,7 @@
 // Editor Brand Kit (S4): kiri tab Strategi / Verbal / Visual / Aturan, kanan preview live + riwayat versi.
 // Edit manual langsung ke store (gratis, tersimpan otomatis). Kit selalu dijaga valid terhadap BrandKit:
 // tagline & kata sifat tone = 3 slot tetap, persona 1–2, hashtag ≥ 1, hex hanya ditulis jika valid.
-import { ArrowLeft, Coins, FileText, Lightbulb, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, Coins, FileText, Image as ImageIcon, Lightbulb, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { BrandPreview } from "@/components/brand/BrandPreview";
@@ -279,6 +279,14 @@ export function BrandEditor({ brand }: { brand: StoredBrand }) {
               data-testid="studio-link"
             >
               <Lightbulb className="size-4" aria-hidden /> Studio Konten
+            </Link>
+            <Link
+              href="/studio/poster"
+              onClick={() => setActiveBrand(brand.id)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-4 text-sm font-medium hover:bg-muted"
+              data-testid="poster-link"
+            >
+              <ImageIcon className="size-4" aria-hidden /> Poster Studio
             </Link>
             <Link href={`/brand/${brand.id}/guideline`} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-medium text-background hover:bg-foreground/85" data-testid="guideline-link">
               <FileText className="size-4" aria-hidden /> Guideline & Ekspor

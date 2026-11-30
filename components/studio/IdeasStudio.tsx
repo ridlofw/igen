@@ -4,7 +4,7 @@
 // Kredit (Bagian 5.2): "Set ide konten" = 1 (rank + ide dihitung SATU aksi), "Caption + skor" = 1. Hitung ulang skor = gratis.
 // Dipotong di client SETELAH hasil live/mock berhasil; hasil fallback (AI gagal) ditampilkan sebagai contoh dan GRATIS.
 // Panggilan AI hanya dari klik, tidak pernah dari useEffect.
-import { ArrowLeft, Check, Coins, Copy, ExternalLink, Lightbulb, Loader2, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Coins, Copy, ExternalLink, Image as ImageIcon, Lightbulb, Loader2, RefreshCw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NoBrand } from "@/components/brand/NoBrand";
@@ -35,6 +35,7 @@ import {
 import { CREDIT_COST } from "@/lib/credits";
 import { BUSINESS_CATEGORIES, loadMoments, type BusinessCategory } from "@/lib/curated";
 import type { AiSource, Caption, ContentIdea, ScoreResult } from "@/lib/schemas";
+import { saveLastIdeas } from "@/lib/poster";
 import { fetchCaption, fetchIdeas, fetchRank, fetchScore, worstSource } from "@/lib/studio-client";
 import { useRupaStore, type StoredBrand } from "@/lib/store";
 
@@ -142,6 +143,13 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
         momentName: moments.find((m) => m.id === momentId)?.nama ?? null,
       });
       setCap(null);
+      // Poster Studio (S8) membaca ide ini dari kunci localStorage terpisah (bukan state Zustand).
+      saveLastIdeas({
+        brandId: brand.id,
+        savedAt: new Date().toISOString(),
+        goal,
+        ideas: ideas.data.ideas.map(({ title, hook, angle, format, trendOrMoment, platform }) => ({ title, hook, angle, format, trendOrMoment, platform })),
+      });
     } catch (e) {
       if (!isAbort(e)) setError(friendly(e));
     } finally {
@@ -351,6 +359,7 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
                   noCredit={credits < CREDIT_COST.caption}
                   loading={busy === "caption"}
                   onCaption={() => void makeCaption(i)}
+                  posterHref={`/studio/poster?idea=${i}`}
                 />
               ))}
             </ul>
@@ -415,6 +424,7 @@ function IdeaCard({
   noCredit,
   loading,
   onCaption,
+  posterHref,
 }: {
   idea: ContentIdea;
   selected: boolean;
@@ -423,6 +433,7 @@ function IdeaCard({
   noCredit: boolean;
   loading: boolean;
   onCaption: () => void;
+  posterHref: string;
 }) {
   return (
     <li
@@ -447,16 +458,15 @@ function IdeaCard({
       <p className="text-xs text-muted-foreground">
         <strong className="font-semibold">Kenapa cocok:</strong> {idea.why}
       </p>
-      <Button
-        variant="outline"
-        onClick={onCaption}
-        disabled={busy || noCredit}
-        className="mt-auto h-11 gap-2 self-start px-4 text-sm"
-        data-testid="make-caption"
-      >
-        {loading && selected ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
-        Buat caption · {CREDIT_COST.caption} kredit
-      </Button>
+      <div className="mt-auto flex flex-wrap gap-2">
+        <Button variant="outline" onClick={onCaption} disabled={busy || noCredit} className="h-11 gap-2 px-4 text-sm" data-testid="make-caption">
+          {loading && selected ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
+          Buat caption · {CREDIT_COST.caption} kredit
+        </Button>
+        <Link href={posterHref} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium hover:bg-muted" data-testid="make-poster">
+          <ImageIcon className="size-4" aria-hidden /> Buat poster
+        </Link>
+      </div>
     </li>
   );
 }
