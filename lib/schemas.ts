@@ -286,6 +286,7 @@ export const ContentIdea = z.object({
   trendOrMoment: z.string().describe("Tren/momen yang dipakai; string kosong jika tidak ada"),
   why: z.string().describe("Alasan singkat ide ini cocok untuk brand"),
 });
+export type ContentIdea = z.infer<typeof ContentIdea>;
 export const ContentIdeaList = z.object({ ideas: z.array(ContentIdea) });
 export const ContentIdeaListStrict = z.object({ ideas: z.array(ContentIdea).min(5).max(10) });
 export type ContentIdeaList = z.infer<typeof ContentIdeaList>;
@@ -358,6 +359,8 @@ export const ScoreResult = z.object({
   total: z.number().min(0).max(100),
   decisionScore: z.number().min(0).max(100),
   ruleScore: z.number().min(0).max(100),
+  /** Rata-rata confidence jawaban Decisions (0–1). */
+  confidence: z.number().min(0).max(1),
   items: z.array(ScoreItem),
 });
 export type ScoreResult = z.infer<typeof ScoreResult>;

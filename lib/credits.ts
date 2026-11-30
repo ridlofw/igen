@@ -2,6 +2,20 @@
 // S5 hanya mengisi aturan ekspor. Logika kredit AI, top-up, dan pembelian paket dibuat di S10.
 import type { Plan } from "./store";
 
+/**
+ * Biaya kredit per aksi AI (Bagian 5.2). Satu aksi pengguna = satu potongan, walau memanggil beberapa route
+ * (mis. "Set ide konten" = rank tren + ide; "Caption + skor" = caption + skor). Hitung ulang skor saja (tanpa
+ * membuat caption baru) tidak tercantum di 5.2 → gratis (hanya memakai Decisions API).
+ */
+export const CREDIT_COST = {
+  refine: 1,
+  ideas: 1,
+  caption: 1,
+  headlines: 1,
+  script: 2,
+  voiceover: 3,
+} as const;
+
 /** Semua format ekspor Brand Kit (Bagian 1.2). Impor JSON TIDAK termasuk: impor selalu gratis. */
 export const EXPORT_FORMATS = ["summary_png", "pdf", "prompt_pack", "json", "css", "tailwind", "canva"] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];

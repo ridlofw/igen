@@ -29,7 +29,7 @@ export type AiMeta = z.infer<typeof Meta>;
 /** Error dengan pesan yang sudah ramah untuk ditampilkan ke user. */
 export class FriendlyError extends Error {}
 
-async function postJson<T extends z.ZodType>(url: string, body: unknown, dataSchema: T, signal?: AbortSignal) {
+export async function postJson<T extends z.ZodType>(url: string, body: unknown, dataSchema: T, signal?: AbortSignal) {
   let res: Response;
   try {
     res = await fetch(url, {

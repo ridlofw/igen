@@ -3,7 +3,7 @@
 // Editor Brand Kit (S4): kiri tab Strategi / Verbal / Visual / Aturan, kanan preview live + riwayat versi.
 // Edit manual langsung ke store (gratis, tersimpan otomatis). Kit selalu dijaga valid terhadap BrandKit:
 // tagline & kata sifat tone = 3 slot tetap, persona 1–2, hashtag ≥ 1, hex hanya ditulis jika valid.
-import { ArrowLeft, Coins, FileText, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, Coins, FileText, Lightbulb, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { BrandPreview } from "@/components/brand/BrandPreview";
@@ -245,6 +245,7 @@ function RulesTab({ brand }: { brand: StoredBrand }) {
 // ---------------------------------------------------------------------------
 export function BrandEditor({ brand }: { brand: StoredBrand }) {
   const credits = useRupaStore((s) => s.credits);
+  const setActiveBrand = useRupaStore((s) => s.setActiveBrand);
   const [tab, setTab] = useState<TabId>("strategy");
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
@@ -271,6 +272,14 @@ export function BrandEditor({ brand }: { brand: StoredBrand }) {
             <span className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium" data-testid="credits">
               <Coins className="size-4 text-amber-600" aria-hidden /> {credits} kredit
             </span>
+            <Link
+              href="/studio/ideas"
+              onClick={() => setActiveBrand(brand.id)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-4 text-sm font-medium hover:bg-muted"
+              data-testid="studio-link"
+            >
+              <Lightbulb className="size-4" aria-hidden /> Studio Konten
+            </Link>
             <Link href={`/brand/${brand.id}/guideline`} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-medium text-background hover:bg-foreground/85" data-testid="guideline-link">
               <FileText className="size-4" aria-hidden /> Guideline & Ekspor
             </Link>

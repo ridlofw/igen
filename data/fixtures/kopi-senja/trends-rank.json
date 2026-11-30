@@ -1,10 +1,24 @@
 {
   "answers": {
-    "t01": { "type": "score", "score": 3.6, "probabilities": { "0": 0.01, "1": 0.02, "2": 0.05, "3": 0.21, "4": 0.71 }, "confidence": 0.71 },
-    "t02": { "type": "score", "score": 3.1, "probabilities": { "0": 0.02, "1": 0.04, "2": 0.12, "3": 0.48, "4": 0.34 }, "confidence": 0.48 },
-    "t03": { "type": "score", "score": 2.4, "probabilities": { "0": 0.04, "1": 0.1, "2": 0.33, "3": 0.4, "4": 0.13 }, "confidence": 0.4 },
-    "t04": { "type": "score", "score": 1.2, "probabilities": { "0": 0.25, "1": 0.4, "2": 0.25, "3": 0.08, "4": 0.02 }, "confidence": 0.4 },
-    "t05": { "type": "score", "score": 3.3, "probabilities": { "0": 0.01, "1": 0.03, "2": 0.1, "3": 0.38, "4": 0.48 }, "confidence": 0.48 },
-    "t06": { "type": "score", "score": 0.6, "probabilities": { "0": 0.55, "1": 0.33, "2": 0.08, "3": 0.03, "4": 0.01 }, "confidence": 0.55 }
+    "t01": { "type": "score", "score": 1.0, "probabilities": { "0": 0.15, "1": 0.55, "2": 0.25, "3": 0.05 }, "confidence": 0.55 },
+    "t02": { "type": "score", "score": 1.6, "probabilities": { "0": 0.05, "1": 0.35, "2": 0.45, "3": 0.15 }, "confidence": 0.45 },
+    "t03": { "type": "score", "score": 1.1, "probabilities": { "0": 0.1, "1": 0.55, "2": 0.3, "3": 0.05 }, "confidence": 0.55 },
+    "t04": { "type": "score", "score": 2.0, "probabilities": { "0": 0.02, "1": 0.2, "2": 0.56, "3": 0.22 }, "confidence": 0.56 },
+    "t05": { "type": "score", "score": 1.2, "probabilities": { "0": 0.1, "1": 0.5, "2": 0.3, "3": 0.1 }, "confidence": 0.5 },
+    "t06": { "type": "score", "score": 2.4, "probabilities": { "0": 0.01, "1": 0.1, "2": 0.38, "3": 0.51 }, "confidence": 0.51 },
+    "t07": { "type": "score", "score": 2.8, "probabilities": { "0": 0.01, "1": 0.04, "2": 0.18, "3": 0.77 }, "confidence": 0.77 },
+    "t08": { "type": "score", "score": 2.2, "probabilities": { "0": 0.02, "1": 0.12, "2": 0.5, "3": 0.36 }, "confidence": 0.5 },
+    "t09": { "type": "score", "score": 2.5, "probabilities": { "0": 0.01, "1": 0.09, "2": 0.35, "3": 0.55 }, "confidence": 0.55 },
+    "t10": { "type": "score", "score": 2.3, "probabilities": { "0": 0.02, "1": 0.1, "2": 0.45, "3": 0.43 }, "confidence": 0.45 },
+    "t11": { "type": "score", "score": 2.7, "probabilities": { "0": 0.01, "1": 0.05, "2": 0.24, "3": 0.7 }, "confidence": 0.7 },
+    "t12": { "type": "score", "score": 1.9, "probabilities": { "0": 0.03, "1": 0.2, "2": 0.55, "3": 0.22 }, "confidence": 0.55 },
+    "t13": { "type": "score", "score": 0.7, "probabilities": { "0": 0.3, "1": 0.55, "2": 0.13, "3": 0.02 }, "confidence": 0.55 },
+    "t14": { "type": "score", "score": 0.5, "probabilities": { "0": 0.5, "1": 0.38, "2": 0.1, "3": 0.02 }, "confidence": 0.5 },
+    "t15": { "type": "score", "score": 0.8, "probabilities": { "0": 0.28, "1": 0.5, "2": 0.19, "3": 0.03 }, "confidence": 0.5 },
+    "t16": { "type": "score", "score": 2.1, "probabilities": { "0": 0.03, "1": 0.15, "2": 0.52, "3": 0.3 }, "confidence": 0.52 },
+    "t17": { "type": "score", "score": 2.6, "probabilities": { "0": 0.01, "1": 0.07, "2": 0.3, "3": 0.62 }, "confidence": 0.62 },
+    "t18": { "type": "score", "score": 2.9, "probabilities": { "0": 0.01, "1": 0.03, "2": 0.12, "3": 0.84 }, "confidence": 0.84 },
+    "t19": { "type": "score", "score": 1.3, "probabilities": { "0": 0.08, "1": 0.5, "2": 0.32, "3": 0.1 }, "confidence": 0.5 },
+    "t20": { "type": "score", "score": 0.9, "probabilities": { "0": 0.2, "1": 0.55, "2": 0.22, "3": 0.03 }, "confidence": 0.55 }
   }
 }
