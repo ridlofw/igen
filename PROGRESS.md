@@ -64,3 +64,31 @@ Run penuh 1× (8 request), lalu uji ulang **hanya** `gemini-4-hydrogen` 1× kare
   - `app/globals.css` (bawaan shadcn) berisi `--font-sans: var(--font-sans)` (merujuk diri sendiri) → font UI jatuh ke default browser (serif). Bukan cakupan S1; perbaiki di sesi UI (S3), mis. `--font-sans: var(--font-geist-sans)`.
   - Uji unduh asli di **jendela incognito** perlu dilakukan user (sesi ini tidak mengklik unduh di browser).
 - **Catatan untuk sesi berikutnya:** S8 memakai `PosterCanvas` + `posterToPng`; pasang font lewat `fontVar(brand.headingFont)`. Pakai `<img>` biasa (bukan `next/image`) di dalam poster. `app/spike/` + `public/spike/` dihapus di S11. Halaman spike punya hook uji `window.__spikeExport({size, skipFonts})`. Konfigurasi preview dev/prod ada di `proyek/.claude/launch.json` (port 3100/3200; port 3000 dipakai proses lain di laptop ini).
+
+---
+
+## S3 — Wizard + Pilih Konsep — SELESAI 30 Nov 2026
+**Catatan awal:** saat S3 dimulai, **S2 belum di-commit dan belum punya entri di PROGRESS.md** (sesi S2 berhenti di tengah uji live). Kode S2 yang ada (`lib/schemas.ts`, `lib/brand.ts`, `/api/brand/expand`, fixture ringan) menunjukkan **Rencana B**, jadi S3 dibangun di atas Rencana B. S3 tidak mengubah satu pun file S2.
+
+- **Dibuat:**
+  - `lib/store.ts` — Zustand + persist (`localStorage`, key `rupa-store`, versi 1): `brands` (Record per id 8 karakter), `activeBrandId`, `credits` (awal **10**, paket `"gratis"`, Bagian 5.2; logika potong kredit belum ada), `plan`, `addBrand` (otomatis membuat versi "Versi awal" + jadi brand aktif), `updateBrand`, `saveVersion`, plus `wizardDraft`/`wizardStep` (draf tidak hilang saat reload) dan `concepts` (hasil `/api/brand/concepts` terakhir → `/concepts` bisa di-reload tanpa memanggil AI lagi).
+  - `StoredBrand` = `{ id, name, answers (WizardAnswers asli), concept (BrandConceptLight terpilih), kit (BrandKit), source, versions[] }`. **S4/S7 pakai `answers`** (mis. gaya bahasa untuk skor).
+  - `lib/wizard.ts` — 10 langkah (Bagian 4.1), validasi per langkah memakai `WizardAnswers.shape[field]` (tidak menduplikasi aturan Zod), label bahasa awam untuk enum, data kartu mood, `sampleCaption()`.
+  - `lib/brand-client.ts` — `fetchConcepts`, `fetchBrandKit` (POST `/api/brand/expand`), pesan error ramah (`FriendlyError`), dan jalur **"Pakai contoh"** tanpa server: `exampleConcepts()` / `exampleBrandKit()` merakit fixture Kopi Senja di browser via `lib/brand.ts` (selalu `source: "mock"`).
+  - `components/BrowserOnly.tsx` — pembungkus `<Suspense>` + `use(browser())` (React 19.3, docs Next 16 `single-page-applications.md`) untuk halaman yang membaca store → tidak ada hydration mismatch. **Pakai ini di setiap halaman baru yang membaca store.**
+  - `components/brand/SourceBanner.tsx` — banner "Mode contoh: hasil ini bukan dari AI untuk brand-mu." muncul bila `source !== "live"` (teks beda untuk `mock` vs `fallback`). Dipakai ulang di halaman berikutnya.
+  - `components/wizard/` — `Wizard.tsx` (1 pertanyaan per layar, progress bar, Kembali/Lanjut lengket di bawah, Enter = lanjut, "Isi dengan contoh Kopi Senja", "Mulai dari awal", loading + error ramah + "Coba lagi"/"Pakai contoh"), `ColorStep.tsx` (unggah logo → colorthief `getPalette` di browser, warna dominan yang berwarna dipilih otomatis, swatch bisa diketuk; color picker; lewati = `null`; gambar logo **tidak** disimpan), `ConceptsLoading.tsx` (pesan bergilir + progres asimtotik, tombol Batal = abort), `controls.tsx`.
+  - `components/brand/ConceptCard.tsx`, `ConceptPoster.tsx` (mini poster memakai `PosterCanvas` S1 1080×1080, lebar mengikuti kartu via ResizeObserver; kontras teks dijaga `ensureContrast`), `ConceptsView.tsx`.
+  - `app/wizard/page.tsx`, `app/concepts/page.tsx`, `app/brand/[id]/page.tsx` (**placeholder** — hanya konfirmasi tersimpan + palet; editor = S4).
+- **Diubah:** `app/globals.css` — `--font-sans: var(--font-geist-sans)` (titipan S1; sebelumnya merujuk diri sendiri → UI serif).
+- **Alur (Rencana B):** wizard → POST `/api/brand/concepts` → `/concepts` (3 kartu: mini poster, palet 5 warna + hex, contoh font judul/isi, 3 kata sifat tone, contoh caption) → "Pilih ini" → POST `/api/brand/expand` (loading di tombol) → `addBrand` → `/brand/[id]`. Panggilan AI hanya dari klik, tidak pernah dari `useEffect`.
+- **Keputusan:**
+  - **Contoh caption di kartu disusun KODE** (tagline konsep + pembeda produk dari wizard + CTA sesuai gaya bahasa + hashtag nama usaha), bukan AI — konsep ringan Rencana B tidak membawa caption dan "3 konsep = 1 panggilan". Caption asli dibuat di S7.
+  - Gambar kartu mood dirender kode (palet `buildPalette` + "Aa" font mood), tanpa file gambar.
+  - Kartu konsep: 1 kolom (maks 576 px) di bawah 1024 px, 3 kolom berdampingan mulai 1024 px.
+  - Error saat "Pilih ini" tampil **di dalam kartu yang dipilih** (Coba lagi / Pakai contoh).
+- **Hasil uji (AI_MODE=mock):** wizard diisi manual 10 langkah "Kopi Senja" (validasi tiap langkah, batas 3 sifat, unggah logo uji → warna dominan terpilih, Lewati) → loading → 3 konsep + banner → reload `/concepts` tidak memanggil API lagi → error jaringan buatan pada "Pilih ini" → pesan ramah di kartu → Coba lagi → tersimpan & pindah ke `/brand/<id>` (mood/font/palet terkunci dari konsep yang dipilih, 1 versi, kredit 10) → reload tetap ada. Error server buatan di wizard → layar error → "Pakai contoh" → `/concepts` + banner. Mobile 375 px: semua langkah wizard & `/concepts` tanpa scroll horizontal. Produksi (`build` + `start` :3200): alur lengkap OK, konsol bersih. vitest 61/61, lint, build lulus (`/brand/[id]` = Partial Prerender).
+- **Catatan untuk sesi berikutnya:**
+  - S4: baca brand dengan `useRupaStore((s) => s.brands[id])` di dalam `BrowserOnly`; simpan perubahan via `updateBrand`, snapshot via `saveVersion`. Kredit belum dikurangi di mana pun.
+  - Unggah logo di browser pane diuji dengan menyuntikkan `File` ke `<input id="logo-upload">`; unggah lewat dialog file sungguhan belum diuji manual.
+  - Halaman landing `/` masih template Next (S10).
