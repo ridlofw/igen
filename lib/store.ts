@@ -10,6 +10,7 @@ import type {
   BrandKit,
   WizardAnswers,
 } from "./schemas";
+import { purchaseResult, topUpResult } from "./credits";
 import { emptyDraft, type WizardDraft } from "./wizard";
 
 // ---------------------------------------------------------------------------
@@ -83,6 +84,12 @@ type RupaActions = {
   restoreVersion: (id: string, versionId: string) => void;
   /** Potong kredit (S4: "Perbaiki dengan AI" = 1 kredit). false jika kredit tidak cukup. */
   spendCredits: (n?: number) => boolean;
+  /** S10 (SIMULASI, tanpa gateway): beli/naik paket. false jika paket tidak boleh dibeli. */
+  purchasePlan: (target: Plan) => boolean;
+  /** S10 (SIMULASI): top-up `packs` paket (50 kredit/paket). */
+  topUp: (packs?: number) => void;
+  /** S10: kembali ke paket Gratis + 10 kredit (untuk mengulang demo). Brand tidak disentuh. */
+  resetDemoPlan: () => void;
   setActiveBrand: (id: string | null) => void;
   setWizardDraft: (patch: Partial<WizardDraft> | ((d: WizardDraft) => WizardDraft)) => void;
   setWizardStep: (step: number) => void;
@@ -193,6 +200,17 @@ export const useRupaStore = create<RupaStore>()(
         set((s) => ({ credits: s.credits - n }));
         return true;
       },
+
+      purchasePlan: (target) => {
+        const r = purchaseResult({ plan: get().plan, credits: get().credits }, target);
+        if (!r) return false;
+        set(r);
+        return true;
+      },
+
+      topUp: (packs = 1) => set((s) => ({ credits: topUpResult(s.credits, packs) })),
+
+      resetDemoPlan: () => set({ plan: "gratis", credits: FREE_CREDITS }),
 
       setActiveBrand: (id) => set({ activeBrandId: id }),
 

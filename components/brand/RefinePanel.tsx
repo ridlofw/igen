@@ -12,6 +12,7 @@ import { inputClass } from "@/components/wizard/controls";
 import { fetchRefine, FriendlyError } from "@/lib/brand-client";
 import { applyRefine, REFINE_SECTIONS, restoreSection, snapshotSection } from "@/lib/refine";
 import type { AiSource, RefineTarget } from "@/lib/schemas";
+import { ensureCredits } from "@/lib/credits-gate";
 import { useRupaStore } from "@/lib/store";
 
 type Done = { summary: string; source: AiSource; before: Record<string, unknown> };
@@ -52,7 +53,7 @@ export function RefinePanel({ brandId, target }: { brandId: string; target: Refi
     const state = useRupaStore.getState();
     const brand = state.brands[brandId];
     if (!brand) return;
-    if (state.credits < 1) return setError("Kreditmu habis.");
+    if (!ensureCredits(1)) return;
     setError(null);
     setDone(null);
     setProposal(null);
@@ -155,12 +156,12 @@ export function RefinePanel({ brandId, target }: { brandId: string; target: Refi
         className={`${inputClass} min-h-16 resize-y bg-white py-2.5`}
       />
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => void submit()} disabled={loading || credits < 1} className="h-11 gap-2 px-4 text-sm">
+        <Button onClick={() => void submit()} disabled={loading} className="h-11 gap-2 px-4 text-sm" data-testid="refine-submit">
           {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
           {loading ? "Sedang memperbaiki…" : "Perbaiki (1 kredit)"}
         </Button>
         <span className="text-xs text-violet-900/80">
-          {credits < 1 ? "Kredit habis." : `Sisa kredit: ${credits}`} · Hanya bagian ini yang diganti.
+          {credits < 1 ? "Kredit habis, klik tombol untuk isi ulang." : `Sisa kredit: ${credits}`} · Hanya bagian ini yang diganti.
         </span>
       </div>
       {error && (

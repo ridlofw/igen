@@ -4,7 +4,7 @@
 // Poster dirender KODE (3 template React → PNG lewat posterToPng S1). AI hanya mengusulkan teks:
 // "Buat 3 variasi" = 1 panggilan /api/caption mode headlineVariants (1 kredit, dipotong di client SETELAH hasil live/mock berhasil;
 // hasil fallback tampil sebagai contoh dan GRATIS). Tanpa foto → latar grafis dari palet. Tanpa model gambar (kuota free 0).
-import { ArrowLeft, Check, Coins, Copy, Download, ImagePlus, Loader2, Sparkles, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Check, Copy, Download, ImagePlus, Loader2, Sparkles, Trash2, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -19,7 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Chip, FieldLabel, inputClass } from "@/components/wizard/controls";
 import { FriendlyError } from "@/lib/brand-client";
 import { GOAL_INFO, GOALS, IdeaBrief, PLATFORM_LABEL, type Goal, type Platform } from "@/lib/content";
-import { CREDIT_COST, needsWatermark } from "@/lib/credits";
+import { CREDIT_COST, needsPosterWatermark } from "@/lib/credits";
+import { ensureCredits } from "@/lib/credits-gate";
 import {
   buildImagePrompt,
   cleanVariant,
@@ -72,7 +73,7 @@ export function PosterStudio() {
 function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: StoredBrand; brandOptions: StoredBrand[]; onPickBrand: (id: string) => void; ideaParam: string | null }) {
   const credits = useRupaStore((s) => s.credits);
   const plan = useRupaStore((s) => s.plan);
-  const watermark = needsWatermark(plan);
+  const watermark = needsPosterWatermark(plan);
 
   const [saved] = useState<SavedIdeas | null>(() => loadLastIdeas(brand.id));
   const [init] = useState(() => {
@@ -127,7 +128,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
   async function makeVariants() {
     if (busy) return;
     if (!briefOk) return setError(sourceMode === "idea" ? "Pilih satu ide dulu." : "Tulis dulu tentang apa posternya (minimal 3 huruf).");
-    if (useRupaStore.getState().credits < CREDIT_COST.headlines) return setError("Kreditmu habis.");
+    if (!ensureCredits(CREDIT_COST.headlines)) return;
     setError(null);
     setBusy(true);
     const ctrl = new AbortController();
@@ -204,9 +205,6 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
                 </select>
               </label>
             )}
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium" data-testid="credits">
-              <Coins className="size-4 text-amber-600" aria-hidden /> {credits} kredit
-            </span>
           </div>
         </div>
       </header>
@@ -357,7 +355,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
       {/* ----------------------------------------------------------- Aksi */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void makeVariants()} disabled={busy || noCredit} className="h-12 gap-2 px-5 text-base" data-testid="make-variants">
+          <Button onClick={() => void makeVariants()} disabled={busy} className="h-12 gap-2 px-5 text-base" data-testid="make-variants">
             {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Sparkles className="size-5" aria-hidden />}
             {busy ? "Sedang membuat teks…" : `Buat 3 variasi · ${CREDIT_COST.headlines} kredit`}
           </Button>
@@ -366,7 +364,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
               Batal
             </Button>
           )}
-          {noCredit && <span className="text-sm text-amber-800">Kreditmu habis. Teks di poster tetap bisa kamu ketik sendiri.</span>}
+          {noCredit && <span className="text-sm text-amber-800">Kreditmu habis, klik tombol untuk isi ulang. Teks di poster tetap bisa kamu ketik sendiri.</span>}
         </div>
         {error && (
           <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950" data-testid="poster-error">

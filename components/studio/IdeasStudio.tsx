@@ -4,7 +4,7 @@
 // Kredit (Bagian 5.2): "Set ide konten" = 1 (rank + ide dihitung SATU aksi), "Caption + skor" = 1. Hitung ulang skor = gratis.
 // Dipotong di client SETELAH hasil live/mock berhasil; hasil fallback (AI gagal) ditampilkan sebagai contoh dan GRATIS.
 // Panggilan AI hanya dari klik, tidak pernah dari useEffect.
-import { ArrowLeft, Check, Coins, Copy, ExternalLink, Film, Image as ImageIcon, Lightbulb, Loader2, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Copy, ExternalLink, Film, Image as ImageIcon, Lightbulb, Loader2, RefreshCw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NoBrand } from "@/components/brand/NoBrand";
@@ -33,6 +33,7 @@ import {
   type RankedTrend,
 } from "@/lib/content";
 import { CREDIT_COST } from "@/lib/credits";
+import { ensureCredits } from "@/lib/credits-gate";
 import { BUSINESS_CATEGORIES, loadMoments, type BusinessCategory } from "@/lib/curated";
 import type { AiSource, Caption, ContentIdea, ScoreResult } from "@/lib/schemas";
 import { saveLastIdeas } from "@/lib/poster";
@@ -122,7 +123,7 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
   }
 
   async function runIdeas() {
-    if (useRupaStore.getState().credits < CREDIT_COST.ideas) return setError("Kreditmu habis.");
+    if (!ensureCredits(CREDIT_COST.ideas)) return;
     const ctrl = begin("ideas");
     if (!ctrl) return;
     try {
@@ -159,7 +160,7 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
 
   async function makeCaption(index: number) {
     if (!result) return;
-    if (useRupaStore.getState().credits < CREDIT_COST.caption) return setError("Kreditmu habis.");
+    if (!ensureCredits(CREDIT_COST.caption)) return;
     const ctrl = begin("caption");
     if (!ctrl) return;
     const idea = result.ideas[index];
@@ -256,9 +257,6 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
                 </select>
               </label>
             )}
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium" data-testid="credits">
-              <Coins className="size-4 text-amber-600" aria-hidden /> {credits} kredit
-            </span>
           </div>
         </div>
       </header>
@@ -322,11 +320,11 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
         </details>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void runIdeas()} disabled={busy !== null || noCredit} className="h-12 gap-2 px-5 text-base" data-testid="run-ideas">
+          <Button onClick={() => void runIdeas()} disabled={busy !== null} className="h-12 gap-2 px-5 text-base" data-testid="run-ideas">
             {busy === "ideas" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lightbulb className="size-5" aria-hidden />}
             {busy === "ideas" ? "Sedang mencari ide…" : `Cari ide konten · ${CREDIT_COST.ideas} kredit`}
           </Button>
-          {noCredit && <span className="text-sm text-rose-700">Kredit habis.</span>}
+          {noCredit && <span className="text-sm text-rose-700">Kredit habis, klik tombol untuk isi ulang.</span>}
         </div>
         {error && (
           <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-900">
@@ -356,7 +354,6 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
                   selected={cap?.ideaIndex === i}
                   refKind={momentNames.has(idea.trendOrMoment) ? "momen" : refKind(idea)}
                   busy={busy !== null}
-                  noCredit={credits < CREDIT_COST.caption}
                   loading={busy === "caption"}
                   onCaption={() => void makeCaption(i)}
                   posterHref={`/studio/poster?idea=${i}`}
@@ -375,7 +372,6 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
           cap={cap}
           idea={result.ideas[cap.ideaIndex]}
           busy={busy}
-          credits={credits}
           onChange={(caption) => setCap((cur) => (cur ? { ...cur, caption } : cur))}
           onRescore={() => void rescore()}
           onRegenerate={() => void makeCaption(cap.ideaIndex)}
@@ -422,7 +418,6 @@ function IdeaCard({
   selected,
   refKind,
   busy,
-  noCredit,
   loading,
   onCaption,
   posterHref,
@@ -432,7 +427,6 @@ function IdeaCard({
   selected: boolean;
   refKind: "tren" | "momen" | "evergreen";
   busy: boolean;
-  noCredit: boolean;
   loading: boolean;
   onCaption: () => void;
   posterHref: string;
@@ -462,7 +456,7 @@ function IdeaCard({
         <strong className="font-semibold">Kenapa cocok:</strong> {idea.why}
       </p>
       <div className="mt-auto flex flex-wrap gap-2">
-        <Button variant="outline" onClick={onCaption} disabled={busy || noCredit} className="h-11 gap-2 px-4 text-sm" data-testid="make-caption">
+        <Button variant="outline" onClick={onCaption} disabled={busy} className="h-11 gap-2 px-4 text-sm" data-testid="make-caption">
           {loading && selected ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
           Buat caption · {CREDIT_COST.caption} kredit
         </Button>
@@ -482,7 +476,6 @@ function CaptionPanel({
   cap,
   idea,
   busy,
-  credits,
   onChange,
   onRescore,
   onRegenerate,
@@ -490,7 +483,6 @@ function CaptionPanel({
   cap: CaptionState;
   idea: ContentIdea;
   busy: Busy;
-  credits: number;
   onChange: (c: Caption) => void;
   onRescore: () => void;
   onRegenerate: () => void;
@@ -570,7 +562,7 @@ function CaptionPanel({
             {busy === "rescore" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <RefreshCw className="size-4" aria-hidden />}
             Hitung ulang skor (gratis)
           </Button>
-          <Button variant="outline" onClick={onRegenerate} disabled={busy !== null || credits < CREDIT_COST.caption} className="h-11 gap-2 px-4 text-sm">
+          <Button variant="outline" onClick={onRegenerate} disabled={busy !== null} className="h-11 gap-2 px-4 text-sm" data-testid="regenerate-caption">
             <Sparkles className="size-4" aria-hidden /> Buat ulang caption · {CREDIT_COST.caption} kredit
           </Button>
           <Button variant="outline" onClick={() => void copy()} className="h-11 gap-2 px-4 text-sm">

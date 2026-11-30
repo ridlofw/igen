@@ -270,3 +270,27 @@ TTS/voice over bonus **tidak dikerjakan atas permintaan user** (tidak ada `app/a
 - **Perbaikan susulan S9 (commit kedua, setelah review):** (1) header `BrandEditor` meluber di HP 375 px sejak tautan baru ditambahkan (pil "Naskah Video" terpotong) → baris tombol diberi `flex-wrap`; dicek ulang: `scrollWidth` = 375, semua pil terlihat. `/studio/ideas` setelah "Cari ide" juga tanpa scroll horizontal, dan tautan asli "Buat naskah video" (`?idea=2`) memilih ide yang benar. (2) hasil `fallback` TIDAK lagi menimpa `rupa-last-script` (sebelumnya contoh gratis bisa menggantikan naskah berbayar saat "Buat ulang" gagal); diuji: setelah fallback tersimulasi, `savedAt`/`source` di localStorage tidak berubah dan kredit tetap.
 - **Catatan untuk sesi berikutnya**
   - S10: `CREDIT_COST.script` = 2 dan `voiceover` = 3 sudah ada; halaman `/pricing` belum ada. S11: uji live S9 memakai 1 request workhorse.
+
+---
+
+## S10 — Monetisasi & Landing Page — SELESAI 30 Nov 2026
+- **Dibuat:**
+  - `lib/credits.ts` (+ `lib/credits.test.ts`, 9 test): `PLANS` (harga, kredit/bulan, jumlah brand), `TOPUP` (Rp20.000 / 50 kredit), `formatRupiah`, `canPurchase`/`purchaseResult` (langganan menambah kredit bulanannya ke saldo; Brand Kit Pro tidak menambah kredit; tidak bisa membeli paket sama/lebih rendah), `topUpResult`, `packsNeeded`, **`needsPosterWatermark`** (poster berwatermark di Gratis DAN Brand Kit Pro; `needsWatermark` untuk Ringkasan PNG tetap hanya Gratis, sesuai tabel 5.2).
+  - `lib/store.ts`: aksi `purchasePlan`, `topUp`, `resetDemoPlan`. Versi persist TIDAK diubah. `lib/ui-store.ts` (state dialog top-up, tidak disimpan), `lib/credits-gate.ts` (`ensureCredits(cost)`: cukup → true; kurang → buka dialog top-up, false).
+  - `components/billing/`: `CheckoutPanel` (checkout SIMULASI, label **Mode Demo**, pilihan cara bayar contoh, tanpa kolom kartu/rekening), `TopUpDialog` (global), `CreditBadge`, `PricingInteractive`, `PricingTable`, `TryExampleButton`. `components/SiteNav.tsx` + `app/layout.tsx`: navbar global (logo, Harga, nama paket, saldo kredit; `print:hidden`).
+  - `app/pricing/page.tsx`: 4 kartu paket (sadar paket aktif), tabel perbandingan 5.2 (dalam `overflow-x-auto`), daftar biaya kredit, kartu top-up, kartu Mitra B2B2C, tombol "Kembalikan ke paket Gratis (ulang demo)".
+  - `app/page.tsx`: landing (hero, 3 langkah, tabel RUPA vs AI biasa, harga ringkas, CTA "Buat Brand Kit Gratis" + "Coba contoh Kopi Senja").
+- **Diubah (file sesi lain, seminimal mungkin):** `RefinePanel`, `IdeasStudio`, `PosterStudio`, `VideoStudio`: tombol AI **tidak lagi `disabled` saat kredit kurang**; klik → `ensureCredits` membuka dialog top-up (sebelumnya hanya pesan "Kreditmu habis"). Aturan lama tetap: kredit dipotong SETELAH hasil live/mock sukses, `fallback` gratis. Empat chip kredit per halaman diganti satu badge di navbar (satu-satunya `data-testid="credits"`). `PosterStudio` memakai `needsPosterWatermark`. Tombol Refine kini punya `data-testid="refine-submit"`, regenerate caption `regenerate-caption`.
+- **Keputusan/deviasi dari plan:**
+  - Batas jumlah brand (1/1/1/3) dan Kalender konten 30 hari ada di tabel 5.2 tetapi BUKAN tugas S10: ditampilkan di tabel (kalender ditandai "Segera hadir"), **tidak ditegakkan/dibangun**. Menegakkan batas brand berisiko memblokir demo "contoh Kopi Senja + wizard".
+  - Kredit paket: Starter +150, Pro +500 ditambahkan ke saldo saat dibeli (demo tidak menagih ulang tiap bulan). Brand Kit Pro: kredit tetap. Paket yang sama/lebih rendah tidak bisa dibeli (tombol jadi "Paket aktif"/"Sudah termasuk").
+  - "Coba contoh Kopi Senja" memakai fixture di browser (tanpa AI, tanpa kredit), mengisi `concepts` supaya tautan "Pilihan konsep" tidak kosong, dan membuka brand contoh yang sudah ada alih-alih membuat ganda.
+- **Hasil uji (dev :3100, AI_MODE=mock, localStorage bersih; klik asli):**
+  - Alur utama: Gratis 10 kredit → "Buat naskah" ×5 (2 kredit) sampai **0** → klik tombol yang sama → dialog "Kreditmu tidak cukup" (Mode Demo) → "Bayar (simulasi)" → **50 kredit** → "Lanjut" → klik tombol yang sama lagi → naskah dibuat, saldo **48**.
+  - Gratis: format ekspor berbayar → dialog upgrade → "Lihat paket" mendarat di `/pricing`. Beli Brand Kit Pro (simulasi): plan `brandkit_pro`, kredit tetap 48; 5 ekspor teks terunduh (nama berkas benar); Ringkasan PNG "tanpa watermark"; **poster tetap berwatermark**. Plan `starter` (diedit di localStorage): watermark poster hilang.
+  - 375 px: landing, `/pricing`, editor tanpa scroll horizontal (tabel harga scroll di dalam wadahnya). `vitest 263/263` (S10 = 9), `tsc`, `eslint`, `npm run build` lulus (`/pricing` dan `/` statis).
+- **Masalah diketahui / belum diuji:**
+  - Hanya `/studio/video` yang dikuras sampai 0 dengan klik asli; jalur dialog yang sama (`ensureCredits`) dipakai di Refine, Ide, Caption, Buat ulang caption, dan Poster tetapi tombol-tombol itu belum diklik satu per satu pada saldo 0.
+  - Pembelian Starter/Pro lewat tombol di `/pricing` hanya diuji lewat logika (unit test) dan plan diedit di localStorage; yang diklik asli: top-up dan Brand Kit Pro.
+  - Kredit bulanan tidak di-reset otomatis tiap bulan (tidak ada backend/waktu langganan); ini simulasi.
+- **Catatan untuk sesi berikutnya:** S11: `app/spike/` + `public/spike/` masih ada; pertimbangkan menyembunyikan "Kembalikan ke paket Gratis" di deploy publik atau biarkan untuk demo ulang. Tombol AI baru wajib memakai `ensureCredits(CREDIT_COST.x)` dan memotong kredit setelah hasil non-fallback.

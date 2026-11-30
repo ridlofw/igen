@@ -4,7 +4,7 @@
 // dipotong di client SETELAH hasil live/mock berhasil; hasil fallback tampil sebagai contoh dan GRATIS).
 // Waktu tiap adegan, cek aturan, dan berkas .md dibuat KODE. Saran audio = jenis/suasana dari daftar kurasi, bukan judul lagu.
 // Tidak membuat video. Panggilan AI hanya dari klik, tidak pernah dari useEffect.
-import { ArrowLeft, Check, CircleCheck, Coins, Copy, Download, Film, Loader2, Music2, Sparkles, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Check, CircleCheck, Copy, Download, Film, Loader2, Music2, Sparkles, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -16,6 +16,7 @@ import { Chip, FieldLabel, inputClass } from "@/components/wizard/controls";
 import { FriendlyError } from "@/lib/brand-client";
 import { FORMAT_LABEL, GOAL_INFO, GOALS, IdeaBrief, PLATFORM_LABEL, type Goal, type Platform } from "@/lib/content";
 import { CREDIT_COST } from "@/lib/credits";
+import { ensureCredits } from "@/lib/credits-gate";
 import { loadLastIdeas, type SavedIdeas } from "@/lib/poster";
 import type { AiSource, VideoScript } from "@/lib/schemas";
 import { useRupaStore, type StoredBrand } from "@/lib/store";
@@ -97,7 +98,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
   async function generate() {
     if (busy) return;
     if (!briefOk) return setError(sourceMode === "idea" ? "Pilih satu ide dulu." : "Tulis dulu tentang apa videonya (minimal 3 huruf).");
-    if (useRupaStore.getState().credits < CREDIT_COST.script) return setError("Kreditmu habis.");
+    if (!ensureCredits(CREDIT_COST.script)) return;
     setError(null);
     setBusy(true);
     const ctrl = new AbortController();
@@ -150,9 +151,6 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
                 </select>
               </label>
             )}
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium" data-testid="credits">
-              <Coins className="size-4 text-amber-600" aria-hidden /> {credits} kredit
-            </span>
           </div>
         </div>
       </header>
@@ -250,7 +248,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
       {/* ----------------------------------------------------------- Aksi */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void generate()} disabled={busy || noCredit} className="h-12 gap-2 px-5 text-base" data-testid="make-script">
+          <Button onClick={() => void generate()} disabled={busy} className="h-12 gap-2 px-5 text-base" data-testid="make-script">
             {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Sparkles className="size-5" aria-hidden />}
             {busy ? "Sedang menulis naskah…" : result ? `Buat ulang naskah · ${CREDIT_COST.script} kredit` : `Buat naskah · ${CREDIT_COST.script} kredit`}
           </Button>
@@ -259,7 +257,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
               Batal
             </Button>
           )}
-          {noCredit && <span className="text-sm text-amber-800">Kreditmu habis.</span>}
+          {noCredit && <span className="text-sm text-amber-800">Kreditmu habis, klik tombol untuk isi ulang.</span>}
         </div>
         {error && (
           <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950" data-testid="script-error">
