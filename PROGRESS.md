@@ -236,3 +236,36 @@ Docs resmi `decisions-api.md` dibaca ulang 30 Nov 2026 sebelum menulis kode skor
   - Pre-existing (bukan S8): di localStorage lama yang berisi `wizardDraft` kosong, `/wizard` crash ("reading length", `Wizard.tsx` Counter). Dihindari dengan tidak membuka wizard.
   - Tidak ada tombol "unduh ketiganya sekaligus" (browser sering memblokir unduhan beruntun).
 - **Catatan untuk sesi berikutnya**: S9 boleh memakai pola yang sama (`rupa-last-ideas` untuk ide, `PosterText` bukan untuk video). S10: `/pricing` belum ada. S11: `app/spike/` + `public/spike/` dihapus; `produk-contoh.jpg` dipakai uji S8.
+
+---
+
+## S9 — Naskah Video — SELESAI 30 Nov 2026
+TTS/voice over bonus **tidak dikerjakan atas permintaan user** (tidak ada `app/api/tts`; `CREDIT_COST.voiceover` tetap ada untuk S10). `speech-generation.md` tidak dibaca karena tidak dipakai.
+
+- **Dibuat**
+  - `lib/video.ts` (kode murni, tanpa server-only): `ScriptRequest`, **`VideoScriptChecked`** (validasi ketat: 3–6 adegan, **total durasi adegan 15–30 dtk**, **adegan 1 = hook ≤ 3 dtk**, hook ≤ 12 kata, teks layar ≤ 8 kata, `totalDurationSec` = jumlah adegan, nomor adegan berurutan), `normalizeScriptFor(platform)` (platform dipaksa sesuai pilihan, adegan dinomori ulang, durasi dibulatkan, **total dihitung ulang dari adegan** karena model sering keliru berhitung, hashtag dirapikan, adegan > 6 dibuang), `sceneTimeline` (kolom "Detik" = rentang mulai–selesai dihitung KODE), `checkScript` (5 cek kode: durasi, hook, voice over muat durasi [≈3 kata/dtk, heuristik RUPA], kata terlarang brand, hashtag brand), `toScriptMarkdown` (sel tabel meng-escape `|` dan baris baru), `scriptFilename` (`<slug>-naskah-video.md`), label audio + `AUDIO_TIP`, simpan/baca naskah terakhir (`rupa-last-script`).
+  - `app/api/script/route.ts` (POST, `maxDuration = 60`, `generateJson("script", …)` workhorse + fallback berantai; respons membawa `source`). `fetchScript()` di `lib/studio-client.ts`. `scriptPrompt()` di `lib/prompts.ts`.
+  - `components/studio/VideoStudio.tsx` + `app/studio/video/page.tsx` (BrowserOnly): ide dari `rupa-last-ideas` (`?idea=N`) atau topik manual, tujuan, platform, "Buat naskah · 2 kredit", hook, **tabel storyboard** (No/Detik/Shot/Teks layar/Voice over; tabel di layar lebar, kartu bertumpuk di HP), CTA, saran audio, caption + hashtag (+ tombol Salin), daftar cek otomatis, **"Unduh naskah (.md)"**.
+  - `lib/video.test.ts` (23 test): validasi durasi/hook/jumlah adegan, enum audio, normalisasi, linimasa, cek aturan, ekspor .md (termasuk `|`), route `/api/script` mode mock (200, `source: mock`, platform mengikuti permintaan, 400 untuk body/enum salah).
+- **Diubah (file sesi lain, seminimal mungkin)**
+  - `lib/schemas.ts` bagian video: **`musicSuggestion` (teks bebas) DIGANTI `audio: { genre, mood, tempo }`** (semua enum kurasi: `AUDIO_GENRES`, `AUDIO_MOODS`, `AUDIO_TEMPOS`) + field `caption` dan `hashtags`. Nama field adegan S2 dipertahankan (`order/durationSec/visual/voiceOver/onScreenText`); UI & .md memetakannya ke No/Detik/Shot/Teks layar/Voice over.
+  - `data/fixtures/kopi-senja/script.json` disesuaikan (hook adegan 1 = 3 dtk, hook 8 kata muat 3 dtk, + caption/hashtags/audio; total tetap 30 dtk).
+  - `components/brand/BrandEditor.tsx` (tautan "Naskah Video"), `components/studio/IdeasStudio.tsx` (tombol "Buat naskah video" per ide → `/studio/video?idea=N`).
+- **Keputusan**
+  - **Tidak ada judul lagu "by construction":** audio hanya enum genre+suasana+tempo (tidak ada kolom teks bebas), dan prompt melarang judul lagu/nama artis/nama suara tren di bagian mana pun. UI hanya menampilkan jenis/suasana + tips mencari audio bebas hak cipta di aplikasi. **Batas:** voice over/caption bebas-teks tidak dipindai kode untuk judul lagu (tidak bisa dideteksi andal); hanya dicegah lewat prompt.
+  - Aturan struktur/durasi menolak hasil model (→ model cadangan → fixture `fallback`); aturan yang bergantung pada brand (kata terlarang, hashtag brand, kecepatan bicara) **tidak menolak** tetapi tampil sebagai cek di UI (pola yang sama dengan skor S7, dan supaya fixture Kopi Senja tidak gagal pada brand lain di mode mock).
+  - **Kredit** (pola S4/S7/S8): 2 kredit (`CREDIT_COST.script`), dipotong di client SETELAH hasil live/mock sukses; `fallback` tampil sebagai contoh + banner dan GRATIS.
+  - Naskah terakhir disimpan di localStorage kunci terpisah `rupa-last-script` (bentuk state Zustand tidak berubah) agar naskah yang sudah memotong kredit tidak hilang saat reload; satu naskah terakhir saja.
+  - Unduh .md **tidak** digating `canExport` (itu untuk ekspor Brand Kit); tersedia di semua paket. Tidak ada pilihan durasi target (selalu 15–30 dtk); tidak ada edit manual di tabel (buat ulang = 2 kredit).
+- **Hasil uji**
+  - `npx vitest run` **254/254** (S9 = 23), `tsc --noEmit` bersih, `npm run lint` bersih, `npm run build` lulus (`/studio/video` statis, `/api/script` dinamis).
+  - **Browser (dev :3100, AI_MODE=mock, brand Kopi Senja):** "Buat naskah" → banner "Mode contoh", kredit **10 → 8**, tabel 5 adegan dengan rentang 0–3 / 3–11 / 11–18 / 18–24 / 24–30 dtk, 5 cek lolos; **reload** → naskah, banner, dan kredit tetap; **fallback disimulasikan** (respons dibajak `source: fallback`) → banner + "Kredit tidak dipotong", kredit tetap 8; **error jaringan** → pesan ramah, kredit tetap; `?idea=1` memilih ide ke-2 dan platform Instagram. **.md terunduh** (anchor `download` disadap): `kopi-senja-naskah-video.md`, isi lengkap & tabel utuh. Mobile **375 px**: kartu bertumpuk, tanpa scroll horizontal. Konsol bersih.
+  - **Uji LIVE** (server terpisah `next start -p 3300` dengan `AI_MODE=live AI_SINGLE_SHOT=1`; `/api/health` → `mode: live` dikonfirmasi dulu; `.env.local` tidak diubah; **1 request** ke `gemini-3.5-flash-lite`, 4,8 dtk): lolos `VideoScriptChecked`, 4 adegan / 20 dtk, hook 3 dtk, audio `akustik · hangat · sedang` (enum valid), 5 cek kode lolos, tidak ada judul lagu/nama artis di teks. Server :3300 sudah dihentikan.
+- **Catatan jujur / jebakan**
+  - Mock (fixture Kopi Senja) tidak menyesuaikan brand/platform pengguna (platform saja yang dipaksa); sama seperti S7/S8.
+  - Satu uji live saja: variasi lain (platform lain, idea null, brand lain) belum diuji live. Di hasil live: CTA menyebut "DM Instagram" padahal platform TikTok, dan caption mengutip `doExamples` brand apa adanya ("Capek ya hari ini? Sini, …") — masalah yang sama dengan hook S7 (prompt belum melarang menyalin contoh / mengunci nama platform di CTA).
+  - Rumus 3 kata/dtk dan batas 12 kata hook adalah heuristik RUPA, bukan aturan platform. Durasi maksimum WA Story/Shopee Video tidak diverifikasi di sini; naskah selalu 15–30 dtk, vertikal 9:16.
+  - Unduh lewat dialog "Simpan sebagai" browser sungguhan tidak diklik manual (anchor disadap, seperti S5/S8).
+  - Bonus TTS dilewati: tombol "Dengarkan voice over" dan `/api/tts` belum ada.
+- **Catatan untuk sesi berikutnya**
+  - S10: `CREDIT_COST.script` = 2 dan `voiceover` = 3 sudah ada; halaman `/pricing` belum ada. S11: uji live S9 memakai 1 request workhorse.

@@ -7,7 +7,8 @@ import {
   type RankRequest,
   type ScoreRequest,
 } from "./content";
-import { Caption, ContentIdeaList, HeadlineVariants, ScoreResult, type AiSource } from "./schemas";
+import { Caption, ContentIdeaList, HeadlineVariants, ScoreResult, VideoScript, type AiSource } from "./schemas";
+import type { ScriptRequest } from "./video";
 
 /** POST /api/trends/rank → 5 tren teratas (Decisions API). */
 export function fetchRank(body: RankRequest, signal?: AbortSignal) {
@@ -39,4 +40,9 @@ export function worstSource(...sources: AiSource[]): AiSource {
   if (sources.includes("fallback")) return "fallback";
   if (sources.includes("mock")) return "mock";
   return "live";
+}
+
+/** POST /api/script → naskah video 15–30 detik (S9). */
+export function fetchScript(body: ScriptRequest, signal?: AbortSignal) {
+  return postJson("/api/script", body, VideoScript, signal);
 }

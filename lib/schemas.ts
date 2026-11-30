@@ -304,21 +304,46 @@ export const HeadlineVariants = z.object({ variants: z.array(HeadlineVariant) })
 export const HeadlineVariantsStrict = z.object({ variants: z.array(HeadlineVariant).min(3).max(5) });
 export type HeadlineVariants = z.infer<typeof HeadlineVariants>;
 
+// Naskah video (S9). Saran audio HANYA dari daftar kurasi (genre + suasana + tempo): tidak ada kolom teks bebas,
+// jadi judul lagu / nama artis berhak cipta tidak mungkin masuk lewat field ini. Label ada di lib/video.ts.
+export const AUDIO_GENRES = [
+  "akustik",
+  "lofi",
+  "pop_ceria",
+  "elektronik_santai",
+  "piano_instrumental",
+  "jazz_santai",
+  "gamelan_modern",
+  "hiphop_beat",
+  "suara_asli",
+] as const;
+export const AUDIO_MOODS = ["hangat", "ceria", "tenang", "semangat", "elegan", "nostalgia"] as const;
+export const AUDIO_TEMPOS = ["pelan", "sedang", "cepat"] as const;
+
+export const VideoAudio = z.object({
+  genre: z.enum(AUDIO_GENRES),
+  mood: z.enum(AUDIO_MOODS),
+  tempo: z.enum(AUDIO_TEMPOS),
+});
+export type VideoAudio = z.infer<typeof VideoAudio>;
+
 export const VideoScene = z.object({
-  order: z.number().int(),
-  durationSec: z.number(),
-  visual: z.string().describe("Apa yang terlihat di layar / arahan kamera"),
-  voiceOver: z.string(),
-  onScreenText: z.string(),
+  order: z.number().int().describe("Nomor adegan, mulai dari 1"),
+  durationSec: z.number().describe("Durasi adegan dalam detik (bilangan bulat); adegan 1 maksimal 3 detik"),
+  visual: z.string().describe("Shot: apa yang terlihat di layar / arahan kamera HP"),
+  voiceOver: z.string().describe("Kalimat yang diucapkan di adegan ini; kosongkan jika tanpa suara"),
+  onScreenText: z.string().describe("Teks singkat di layar (maks 8 kata); kosongkan jika tidak ada"),
 });
 export const VideoScript = z.object({
   title: z.string(),
   platform: z.enum(PLATFORMS),
-  totalDurationSec: z.number(),
-  hook: z.string(),
-  scenes: z.array(VideoScene),
-  cta: z.string(),
-  musicSuggestion: z.string(),
+  totalDurationSec: z.number().describe("Jumlah durasi semua adegan; antara 15 dan 30 detik"),
+  hook: z.string().describe("Kalimat pembuka untuk detik 0-3, maks 12 kata"),
+  scenes: z.array(VideoScene).describe("3 sampai 6 adegan"),
+  cta: z.string().describe("Ajakan bertindak di akhir video"),
+  caption: z.string().describe("Caption untuk diposting bersama video, tanpa hashtag"),
+  hashtags: z.array(z.string()).describe("3-6 hashtag diawali #; yang pertama adalah hashtag brand"),
+  audio: VideoAudio,
 });
 export type VideoScript = z.infer<typeof VideoScript>;
 

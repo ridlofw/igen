@@ -4,7 +4,7 @@
 // Kredit (Bagian 5.2): "Set ide konten" = 1 (rank + ide dihitung SATU aksi), "Caption + skor" = 1. Hitung ulang skor = gratis.
 // Dipotong di client SETELAH hasil live/mock berhasil; hasil fallback (AI gagal) ditampilkan sebagai contoh dan GRATIS.
 // Panggilan AI hanya dari klik, tidak pernah dari useEffect.
-import { ArrowLeft, Check, Coins, Copy, ExternalLink, Image as ImageIcon, Lightbulb, Loader2, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Coins, Copy, ExternalLink, Film, Image as ImageIcon, Lightbulb, Loader2, RefreshCw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NoBrand } from "@/components/brand/NoBrand";
@@ -360,6 +360,7 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
                   loading={busy === "caption"}
                   onCaption={() => void makeCaption(i)}
                   posterHref={`/studio/poster?idea=${i}`}
+                  videoHref={`/studio/video?idea=${i}`}
                 />
               ))}
             </ul>
@@ -425,6 +426,7 @@ function IdeaCard({
   loading,
   onCaption,
   posterHref,
+  videoHref,
 }: {
   idea: ContentIdea;
   selected: boolean;
@@ -434,6 +436,7 @@ function IdeaCard({
   loading: boolean;
   onCaption: () => void;
   posterHref: string;
+  videoHref: string;
 }) {
   return (
     <li
@@ -465,6 +468,9 @@ function IdeaCard({
         </Button>
         <Link href={posterHref} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium hover:bg-muted" data-testid="make-poster">
           <ImageIcon className="size-4" aria-hidden /> Buat poster
+        </Link>
+        <Link href={videoHref} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium hover:bg-muted" data-testid="make-video">
+          <Film className="size-4" aria-hidden /> Buat naskah video
         </Link>
       </div>
     </li>

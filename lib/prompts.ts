@@ -13,6 +13,19 @@ import {
 } from "./schemas";
 import { kitForPrompt, REFINE_SECTIONS, snapshotSection } from "./refine";
 import { CAPTION_LENGTH, GOAL_INFO, HEADLINE_MAX_WORDS, PLATFORM_FORMATS, type Goal, type IdeaBrief, type Platform } from "./content";
+import {
+  AUDIO_GENRE_LABEL,
+  AUDIO_MOOD_LABEL,
+  AUDIO_TEMPO_LABEL,
+  HOOK_MAX_SEC,
+  HOOK_MAX_WORDS,
+  MAX_SCENES,
+  MIN_SCENES,
+  ON_SCREEN_MAX_WORDS,
+  SCRIPT_MAX_SEC,
+  SCRIPT_MIN_SEC,
+  SPEECH_WORDS_PER_SEC,
+} from "./video";
 
 const LABEL_BAHASA: Record<WizardAnswers["language"], string> = {
   formal: "formal dan sopan",
@@ -241,4 +254,33 @@ Tugas: buat TEPAT 3 variasi teks untuk poster di field "variants". Ketiganya har
 - subheadline: satu baris pendek (maks 10 kata) yang menjelaskan manfaat atau pembeda produk.
 - cta: ajakan sangat singkat (maks 4 kata), mis. "Pesan sekarang".
 - Gaya bahasa ${LABEL_BAHASA[a.language]}, nada ${kit.verbal.toneAdjectives.join(", ")}. Jangan memakai kata yang dilarang. Jangan mengarang harga atau diskon.`;
+}
+
+// ---------------------------------------------------------------------------
+// Naskah video (S9) — Flash-Lite (workhorse). Saran audio = pilihan dari daftar kurasi, bukan judul lagu.
+// ---------------------------------------------------------------------------
+export function scriptPrompt(a: WizardAnswers, kit: BrandKit, input: CaptionPromptInput): string {
+  const audio = (Object.keys(AUDIO_GENRE_LABEL) as (keyof typeof AUDIO_GENRE_LABEL)[]).join(" | ");
+  const moods = (Object.keys(AUDIO_MOOD_LABEL) as (keyof typeof AUDIO_MOOD_LABEL)[]).join(" | ");
+  const tempos = (Object.keys(AUDIO_TEMPO_LABEL) as (keyof typeof AUDIO_TEMPO_LABEL)[]).join(" | ");
+  const maxWords = (sec: number) => Math.floor(sec * SPEECH_WORDS_PER_SEC);
+  return `${businessBlock(a)}
+
+${toneBlock(kit, a)}
+
+Platform: ${PLATFORM_NAME[input.platform]} (video vertikal 9:16, direkam dengan HP oleh pemilik usaha tanpa alat khusus)
+Tujuan konten: ${GOAL_INFO[input.goal].prompt}
+${ideaBlock(input.idea, input.brief)}
+
+Tugas: tulis SATU naskah video pendek siap rekam di field-field JSON.
+- scenes: ${MIN_SCENES} sampai ${MAX_SCENES} adegan. Total durasi semua adegan ${SCRIPT_MIN_SEC}-${SCRIPT_MAX_SEC} detik (idealnya 20-30). Hitung dulu: durationSec adalah bilangan bulat dan JUMLAHNYA harus sama dengan totalDurationSec.
+- Adegan 1 = HOOK: durationSec MAKSIMAL ${HOOK_MAX_SEC} detik, langsung menarik perhatian. Field "hook" = kalimat yang diucapkan/ditulis di adegan 1 (maks ${HOOK_MAX_WORDS} kata).
+- visual: arahan shot yang bisa direkam dengan HP (apa yang terlihat, sudut kamera sederhana). Pakai bahan yang pasti dimiliki usaha ini (produk, proses, pembeli), bukan properti mahal.
+- voiceOver: kalimat yang diucapkan di adegan itu. Satu adegan kira-kira maksimal ${maxWords(3)} kata untuk 3 detik, ${maxWords(5)} kata untuk 5 detik, ${maxWords(8)} kata untuk 8 detik (bicara santai ${SPEECH_WORDS_PER_SEC} kata per detik). Kosongkan ("") bila adegan tanpa suara.
+- onScreenText: teks singkat di layar, maks ${ON_SCREEN_MAX_WORDS} kata; kosongkan ("") bila tidak perlu.
+- Adegan terakhir menutup dengan ajakan bertindak. cta: satu kalimat ajakan yang jelas (mis. pesan lewat link di bio / DM).
+- caption: isi caption untuk diposting bersama video (TANPA hashtag dan TANPA mengulang CTA). hashtags: 3-6 hashtag diawali #; hashtag PERTAMA harus hashtag brand ${kit.verbal.hashtags[0]}.
+- audio: pilih SATU genre dari [${audio}], SATU suasana dari [${moods}], SATU tempo dari [${tempos}] yang cocok dengan tone brand. Jangan menulis judul lagu, nama artis, atau nama suara/tren audio tertentu di bagian mana pun (voiceOver, onScreenText, caption, dan lainnya).
+- platform: "${input.platform}". title: judul kerja video yang singkat.
+- Gaya bahasa ${LABEL_BAHASA[a.language]}, nada ${kit.verbal.toneAdjectives.join(", ")}. Jangan memakai kata yang dilarang. Jangan menyebut harga, diskon, angka penjualan, atau klaim yang tidak diberikan pemilik.`;
 }

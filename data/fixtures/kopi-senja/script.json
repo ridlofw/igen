@@ -2,18 +2,18 @@
   "title": "Seduh Pagi, Antar Senja",
   "platform": "tiktok",
   "totalDurationSec": 30,
-  "hook": "Kopi yang kamu minum sore ini, mulainya jam 6 pagi.",
+  "hook": "Kopimu sore ini mulai diseduh jam 6 pagi.",
   "scenes": [
     {
       "order": 1,
-      "durationSec": 4,
+      "durationSec": 3,
       "visual": "Close-up jam dinding menunjukkan pukul 06.00, tangan menyalakan kompor",
-      "voiceOver": "Kopi yang kamu minum sore ini, mulainya jam 6 pagi.",
+      "voiceOver": "Kopimu sore ini mulai diseduh jam 6 pagi.",
       "onScreenText": "06.00"
     },
     {
       "order": 2,
-      "durationSec": 7,
+      "durationSec": 8,
       "visual": "Gula aren dipotong dan dicairkan di panci, uap mengepul",
       "voiceOver": "Gula arennya asli dari Banjarnegara, kami cairkan sendiri.",
       "onScreenText": "Aren asli, bukan sirup"
@@ -41,5 +41,7 @@
     }
   ],
   "cta": "Pesan sebelum jam 3 lewat link di bio.",
-  "musicSuggestion": "Akustik gitar santai, tempo pelan"
+  "caption": "Dari panci aren jam 6 pagi sampai teras rumahmu saat senja. Begini cara kami menyeduh Kopi Senja setiap hari.",
+  "hashtags": ["#KopiSenja", "#KopiAren", "#KopiLokal", "#SeduhPagi"],
+  "audio": { "genre": "akustik", "mood": "hangat", "tempo": "pelan" }
 }
