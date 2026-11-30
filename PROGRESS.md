@@ -137,3 +137,5 @@ Run penuh 1× (8 request), lalu uji ulang **hanya** `gemini-4-hydrogen` 1× kare
   - Tren "Reels berseri (Series)" masih uji coba Meta dan tag produk Reels belum jelas untuk Indonesia — dicatat di deskripsinya.
   - **Bukan "real-time"**: ini dataset kurasi 30 Nov 2026 (Bagian 4.4 plan). Tidak ada UI (sesuai brief).
 - **Hasil uji:** `npx vitest run` 101/101 (6 file), `tsc --noEmit` bersih, `npm run lint` bersih, `npm run build` lulus.
+- **Koreksi atribusi (commit lanjutan S6):** `idul-fitri-1448` kini juga mengutip artikel BRIN (sumber angka 9 Mar menurut KHGT/Umm al-Qura vs 10 Mar MABIMS); `gajian-bulanan` tidak lagi menyebut "24–25" karena halaman Kontan hanya menyebut kampanye "Gajian Sale" tanpa tanggal. Isi Keppres 33/2009 (2 Okt) dan kalimat "diperiksa manusia" di Katadata AI agent sudah dicek langsung di halaman.
+- **Catatan S7:** fixture S2 `data/fixtures/kopi-senja/trends-rank.json` memakai kunci `t01`–`t06`, sedangkan id tren nyata berupa slug dari `loadTrends()`; S7 perlu memetakan keduanya (mis. kunci Decisions = `t` + indeks).

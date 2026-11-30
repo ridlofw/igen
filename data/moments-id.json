@@ -94,7 +94,7 @@
     "nama": "Pekan gajian (berulang tiap bulan)",
     "tanggalMulai": "2027-01-25",
     "tanggalSelesai": "2027-02-01",
-    "ideAngle": "Pola tanggal gajian: gaji induk ASN diterima sekitar tanggal 1 (praktik DJPB), dan platform menjalankan Gajian Sale sekitar tanggal 24–25. Tanggal bukan ketetapan tunggal, jadi anggap perkiraan. Entri ini contoh periode Januari 2027 dan berulang tiap bulan; jadwalkan promo dan pengingat \"gajian\" di rentang yang sama setiap bulan.",
+    "ideAngle": "Pola gajian akhir/awal bulan: gaji induk ASN diterima sekitar tanggal 1 (praktik DJPB Kemenkeu), dan Tokopedia serta TikTok Shop menjalankan kampanye \"Gajian Sale\" (Kontan; tanggal pastinya tidak dirinci). Karena bukan ketetapan tunggal, anggap perkiraan. Entri ini contoh periode Januari 2027 dan berulang tiap bulan; jadwalkan promo dan pengingat \"gajian\" di rentang yang sama setiap bulan.",
     "kategoriCocok": [
       "umum",
       "fashion",
@@ -220,7 +220,7 @@
     "nama": "Idul Fitri 1448 H dan libur Lebaran",
     "tanggalMulai": "2027-03-09",
     "tanggalSelesai": "2027-03-15",
-    "ideAngle": "SKB menetapkan libur 10–11 Maret dengan cuti bersama 9, 12, dan 15 Maret 2027, tetapi tanggal Idul Fitri ditetapkan Menteri Agama (Muhammadiyah memperkirakan 9 Maret). Konten ucapan, open house, hampers; beri info jadwal libur toko dan pengiriman.",
+    "ideAngle": "SKB menetapkan libur 10–11 Maret dengan cuti bersama 9, 12, dan 15 Maret 2027, tetapi tanggal Idul Fitri ditetapkan Menteri Agama (kriteria KHGT/Turki dan Ummul Qura memperkirakan 9 Maret, MABIMS 10 Maret menurut BRIN). Konten ucapan, open house, hampers; beri info jadwal libur toko dan pengiriman.",
     "kategoriCocok": [
       "kuliner",
       "fashion",
@@ -238,6 +238,10 @@
       {
         "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
         "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      },
+      {
+        "judul": "Metro TV — Prediksi awal Ramadan dan Lebaran 2027 versi BRIN (28 Sep 2026)",
+        "url": "https://www.metrotvnews.com/read/KYVC0XgP-prediksi-awal-ramadan-dan-lebaran-2027-versi-brin"
       }
     ]
   },
