@@ -233,28 +233,46 @@ export type ExpandRequest = z.infer<typeof ExpandRequest>;
 // ---------------------------------------------------------------------------
 // Refine ("Perbaiki dengan AI" di editor)
 // ---------------------------------------------------------------------------
-export const REFINE_TARGETS = ["strategy", "verbal", "rules"] as const;
+// S4: target refine per BAGIAN KECIL (bukan per grup), supaya "perbaiki tagline" hanya mengganti tagline.
+// Peta target → grup + field ada di lib/refine.ts (REFINE_SECTIONS).
+export const REFINE_TARGETS = [
+  "positioning",
+  "archetype",
+  "personas",
+  "tone",
+  "taglines",
+  "words",
+  "hashtags",
+  "examples",
+  "color",
+  "imagery",
+  "rules",
+] as const;
 export type RefineTarget = (typeof REFINE_TARGETS)[number];
 export const RefineRequest = z.object({
   brandKit: BrandKit,
+  answers: WizardAnswers,
   target: z.enum(REFINE_TARGETS),
   instruction: z.string().trim().min(1).max(500),
 });
 export type RefineRequest = z.infer<typeof RefineRequest>;
 
-/** Hasil refine: ringkasan perubahan + bagian yang diperbarui (sesuai target). */
-export const REFINE_RESULT_SCHEMAS = {
-  strategy: z.object({ summary: z.string(), strategy: BrandStrategy }),
-  verbal: z.object({ summary: z.string(), verbal: BrandVerbal }),
-  rules: z.object({ summary: z.string(), rules: BrandRules }),
-} as const;
-export const RefineResult = z.object({
+/** Fixture refine.json berbentuk { summary, strategy, verbal, visual, rules }; schema per target memilih field-nya. */
+export const RefineFixture = z.object({
   summary: z.string(),
-  strategy: BrandStrategy.optional(),
-  verbal: BrandVerbal.optional(),
-  rules: BrandRules.optional(),
+  strategy: BrandStrategy,
+  verbal: BrandVerbal,
+  visual: BrandVisualAI.pick({ baseColorHex: true, photoStyle: true, graphicElements: true }),
+  rules: BrandRules,
 });
-export type RefineResult = z.infer<typeof RefineResult>;
+
+/** Data respons POST /api/brand/refine: hanya field bagian yang diperbaiki. */
+export const RefineResponseData = z.object({
+  target: z.enum(REFINE_TARGETS),
+  summary: z.string(),
+  values: z.record(z.string(), z.unknown()),
+});
+export type RefineResponseData = z.infer<typeof RefineResponseData>;
 
 // ---------------------------------------------------------------------------
 // Studio konten

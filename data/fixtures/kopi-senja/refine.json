@@ -30,6 +30,11 @@
     ],
     "dontExamples": ["BURUAN BELI!!!", "Anda wajib mencoba produk kami.", "Kopi termurah se-Indonesia!"]
   },
+  "visual": {
+    "baseColorHex": "#6b3a22",
+    "photoStyle": "close-up produk dramatis",
+    "graphicElements": ["siluet matahari terbenam", "garis tangan tipis", "cap stempel bulat"]
+  },
   "rules": {
     "visualDo": ["Pakai cahaya sore yang hangat", "Tampilkan tangan memegang botol", "Sisakan ruang kosong di sekitar teks"],
     "visualDont": ["Jangan memakai warna neon", "Jangan menumpuk lebih dari dua font", "Jangan memakai foto stok"]

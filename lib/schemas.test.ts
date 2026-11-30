@@ -16,7 +16,7 @@ import {
   HeadlineVariantsStrict,
   MOOD,
   PHOTO_STYLE,
-  REFINE_RESULT_SCHEMAS,
+  RefineFixture,
   VideoScript,
   WizardAnswers,
 } from "./schemas";
@@ -32,8 +32,8 @@ describe("fixture kopi-senja valid terhadap schema", () => {
   it("expand (Brand Kit AI tanpa palet)", () => {
     expect(BrandKitAIStrict.safeParse(FIXTURES.expand).error?.issues ?? []).toEqual([]);
   });
-  it("refine (semua target)", () => {
-    for (const s of Object.values(REFINE_RESULT_SCHEMAS)) expect(s.safeParse(FIXTURES.refine).success).toBe(true);
+  it("refine (fixture per bagian)", () => {
+    expect(RefineFixture.safeParse(FIXTURES.refine).error?.issues ?? []).toEqual([]);
   });
   it("ideas 5–10", () => expect(ContentIdeaListStrict.safeParse(FIXTURES.ideas).success).toBe(true));
   it("caption", () => expect(Caption.safeParse(FIXTURES.caption).success).toBe(true));

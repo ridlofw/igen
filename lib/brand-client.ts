@@ -10,7 +10,9 @@ import {
   BrandConceptLightSet,
   BrandKit,
   BrandKitAIStrict,
+  RefineResponseData,
   type BrandConceptLight,
+  type RefineRequest,
   type WizardAnswers,
 } from "./schemas";
 
@@ -94,4 +96,9 @@ export function toLightConcept<C extends BrandConceptLight>(c: C): BrandConceptL
     toneAdjectives: c.toneAdjectives,
     tagline: c.tagline,
   };
+}
+
+/** POST /api/brand/refine → field baru untuk SATU bagian Brand Kit (S4). Penggabungan ke kit: lib/refine.ts. */
+export function fetchRefine(body: RefineRequest, signal?: AbortSignal) {
+  return postJson("/api/brand/refine", body, RefineResponseData, signal);
 }

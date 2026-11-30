@@ -72,8 +72,15 @@ type RupaActions = {
     id: string,
     patch: Partial<Omit<StoredBrand, "id" | "createdAt">> | ((b: StoredBrand) => Partial<StoredBrand>),
   ) => void;
-  /** Simpan snapshot Brand Kit saat ini sebagai versi baru. */
-  saveVersion: (id: string, label?: string) => void;
+  /** Simpan snapshot Brand Kit saat ini sebagai versi baru. Mengembalikan label versi. */
+  saveVersion: (id: string, label?: string) => string | null;
+  /**
+   * Kembalikan Brand Kit ke versi tertentu. Jika kit sekarang belum tersimpan sebagai versi,
+   * kit itu disimpan dulu otomatis supaya pengembalian bisa dibatalkan.
+   */
+  restoreVersion: (id: string, versionId: string) => void;
+  /** Potong kredit (S4: "Perbaiki dengan AI" = 1 kredit). false jika kredit tidak cukup. */
+  spendCredits: (n?: number) => boolean;
   setActiveBrand: (id: string | null) => void;
   setWizardDraft: (patch: Partial<WizardDraft> | ((d: WizardDraft) => WizardDraft)) => void;
   setWizardStep: (step: number) => void;
@@ -93,6 +100,20 @@ function newId(taken: Record<string, unknown>): string {
     const id = crypto.randomUUID().split("-")[0];
     if (!taken[id]) return id;
   }
+}
+
+/** Dua Brand Kit sama isinya (dipakai untuk penanda "belum disimpan sebagai versi"). */
+export function sameKit(a: BrandKit, b: BrandKit): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function makeVersion(b: StoredBrand, label: string): BrandVersion {
+  return {
+    id: newId(Object.fromEntries(b.versions.map((x) => [x.id, 1]))),
+    savedAt: now(),
+    label,
+    kit: b.kit,
+  };
 }
 
 const initialState: RupaState = {
@@ -139,18 +160,31 @@ export const useRupaStore = create<RupaStore>()(
           return { brands: { ...s.brands, [id]: { ...cur, ...p, id, createdAt: cur.createdAt, updatedAt: now() } } };
         }),
 
-      saveVersion: (id, label) =>
+      saveVersion: (id, label) => {
+        const cur = get().brands[id];
+        if (!cur) return null;
+        const v = makeVersion(cur, label?.trim() || `Versi ${cur.versions.length + 1}`);
+        set((s) => ({ brands: { ...s.brands, [id]: { ...cur, versions: [...cur.versions, v], updatedAt: v.savedAt } } }));
+        return v.label;
+      },
+
+      restoreVersion: (id, versionId) =>
         set((s) => {
           const cur = s.brands[id];
-          if (!cur) return s;
-          const v: BrandVersion = {
-            id: newId(Object.fromEntries(cur.versions.map((x) => [x.id, 1]))),
-            savedAt: now(),
-            label: label?.trim() || `Versi ${cur.versions.length + 1}`,
-            kit: cur.kit,
-          };
-          return { brands: { ...s.brands, [id]: { ...cur, versions: [...cur.versions, v], updatedAt: v.savedAt } } };
+          const target = cur?.versions.find((v) => v.id === versionId);
+          if (!cur || !target) return s;
+          const versions = [...cur.versions];
+          if (!versions.some((v) => sameKit(v.kit, cur.kit))) {
+            versions.push(makeVersion(cur, `Otomatis: sebelum kembali ke “${target.label}”`));
+          }
+          return { brands: { ...s.brands, [id]: { ...cur, kit: target.kit, versions, updatedAt: now() } } };
         }),
+
+      spendCredits: (n = 1) => {
+        if (get().credits < n) return false;
+        set((s) => ({ credits: s.credits - n }));
+        return true;
+      },
 
       setActiveBrand: (id) => set({ activeBrandId: id }),
 
