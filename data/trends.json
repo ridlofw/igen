@@ -1,0 +1,322 @@
+[
+  {
+    "id": "video-demo-produk-pendek",
+    "nama": "Video pendek demo produk (bahan, detail, ukuran)",
+    "deskripsi": "Klip singkat yang memperlihatkan bahan, detail, dan ukuran produk supaya pembeli yakin sebelum checkout. Tokopedia dan TikTok Shop melaporkan transaksi dari video pendek penjual mikro naik 130% pada kampanye Q3 2026 (klaim platform).",
+    "contohEksekusi": "Brand fashion membuat video 20 detik yang menunjukkan tekstur kain dan perbandingan ukuran di model dengan tinggi dan berat badan berbeda.",
+    "cocokUntuk": ["fashion", "kecantikan", "kerajinan"],
+    "platform": ["tiktok", "shopee"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Gizmologi — Tokopedia dan TikTok Shop catat transaksi penjual mikro naik 60% (13 Nov 2026)",
+        "url": "https://gizmologi.id/news/tokopedia-tiktok-shop-catat-transaksi-penjual-mikro-naik/amp/"
+      }
+    ]
+  },
+  {
+    "id": "live-shopping-interaktif",
+    "nama": "LIVE shopping interaktif tanya-jawab",
+    "deskripsi": "Siaran langsung tempat penjual menjawab pertanyaan penonton dan menunjukkan produk, misalnya merekomendasikan ukuran dari tinggi dan berat badan yang ditulis di komentar. Pemakaian LIVE di Tokopedia dan TikTok Shop dilaporkan naik 39% per tahun pada Q1 2026 (klaim platform).",
+    "contohEksekusi": "Toko baju muslim LIVE tiap malam dan menjawab pertanyaan seperti \"cocok untuk tinggi 160 cm?\" lewat kolom komentar sambil memperlihatkan bahan.",
+    "cocokUntuk": ["fashion", "kecantikan", "kuliner", "kerajinan"],
+    "platform": ["tiktok", "shopee"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Popbela — Dari video pendek hingga LIVE, rahasia UMKM lokal makin dilirik (14 Nov 2026)",
+        "url": "https://www.popbela.com/career/inspiration/dari-video-pendek-hingga-live-ini-rahasia-umkm-lokal-makin-dilirik-00-9z5cw-gmdjmh"
+      },
+      {
+        "judul": "Fortune IDN — Penggunaan fitur LIVE TikTok Shop pada Q1 2026 naik 39 persen (27 Jul 2026)",
+        "url": "https://www.fortuneidn.com/business/penggunaan-fitur-live-tiktok-shop-pada-q1-2026-naik-39-persen-00-ccw2k-8dw7gq"
+      }
+    ]
+  },
+  {
+    "id": "live-maraton-jam-sahur",
+    "nama": "LIVE maraton di jam sahur dan momen musiman",
+    "deskripsi": "Siaran panjang atau malam hari pada momen musiman, termasuk jam sahur Ramadan. Kontan melaporkan LIVE di Tokopedia dan TikTok Shop memicu transaksi hingga 15 kali lipat saat jam sahur Ramadan 2026, dan satu penjual yang LIVE 24 jam mencatat GMV naik 51% (klaim platform).",
+    "contohEksekusi": "Toko kopi atau hampers LIVE pukul 02.00-04.00 saat Ramadan dengan promo flash khusus penonton sahur.",
+    "cocokUntuk": ["kuliner", "hampers_hadiah", "fashion"],
+    "platform": ["tiktok"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Kontan — Konten jadi mesin penggerak penjualan di Tokopedia dan TikTok Shop (11 Apr 2026)",
+        "url": "https://industri.kontan.co.id/news/konten-jadi-mesin-penggerak-penjualan-di-tokopedia-dan-tiktok-shop"
+      }
+    ]
+  },
+  {
+    "id": "kolaborasi-kreator-afiliasi",
+    "nama": "Kolaborasi kreator afiliasi dan review kreator",
+    "deskripsi": "Penjual membuka produk untuk kreator afiliasi yang membuat video atau LIVE rekomendasi dengan komisi. Contoh di Kontan: satu toko membuka semua produk untuk afiliasi dengan komisi lebih tinggi untuk produk tertentu, dan penjualan dari video naik 94% selama Ramadan.",
+    "contohEksekusi": "Brand tas membuka semua produk untuk program afiliasi dan memberi komisi lebih tinggi pada produk unggulan yang stoknya banyak.",
+    "cocokUntuk": ["fashion", "kecantikan", "kuliner", "kerajinan"],
+    "platform": ["tiktok", "shopee"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Kontan — Konten jadi mesin penggerak penjualan di Tokopedia dan TikTok Shop (11 Apr 2026)",
+        "url": "https://industri.kontan.co.id/news/konten-jadi-mesin-penggerak-penjualan-di-tokopedia-dan-tiktok-shop"
+      },
+      {
+        "judul": "Kontan — Konten kreatif jadi sumber penghasilan baru bagi afiliator di ekosistem e-commerce (8 Apr 2026)",
+        "url": "https://industri.kontan.co.id/news/konten-kreatif-jadi-sumber-penghasilan-baru-bagi-affiliator-di-ekosistem-e-commerce"
+      }
+    ]
+  },
+  {
+    "id": "shopee-live-studio",
+    "nama": "Shopee Live Studio dari Seller Centre",
+    "deskripsi": "Shopee menambahkan Live Studio di Seller Centre sehingga UMKM bisa siaran langsung tanpa aplikasi pihak ketiga sambil mengelola katalog, voucher, dan banner. Cocok untuk penjual yang terkendala alat atau keterampilan produksi konten.",
+    "contohEksekusi": "Penjual kerajinan tangan LIVE dari Seller Centre sambil menyorot voucher toko dan produk di katalog, lalu menjawab pertanyaan pembeli.",
+    "cocokUntuk": ["kerajinan", "fashion", "kuliner", "umum"],
+    "platform": ["shopee"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Investortrust — Shopee luncurkan dua fitur baru untuk bantu UMKM (7 Okt 2026)",
+        "url": "https://investortrust.id/business/118645/shopee-luncurkan-dua-fitur-baru-untuk-bantu-umkm-tentukan-harga-dan-genjot-promosi-digital"
+      }
+    ]
+  },
+  {
+    "id": "video-promo-15-detik-hook",
+    "nama": "Video promo 15 detik dengan hook kuat dan soft-selling",
+    "deskripsi": "Klip pendek dengan pembuka yang langsung menarik, info produk jelas, dan ajakan beli. Juri program Shopee Jagoan UMKM menyoroti hook cepat dan CTA, serta gaya soft-selling bergaya trailer yang dinilai paling matang.",
+    "contohEksekusi": "Video 15 detik: hook 3 detik, tunjukkan produk, sebut promo, tutup dengan ajakan \"klik keranjang kuning\".",
+    "cocokUntuk": ["fashion", "kuliner", "kecantikan", "umum"],
+    "platform": ["shopee", "tiktok"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Detik Inet — Shopee Jagoan UMKM episode 3: konten singkat bikin penjualan melesat (16 Okt 2025)",
+        "url": "https://inet.detik.com/business/d-8163371/shopee-jagoan-umkm-episode-3-konten-singkat-bikin-penjualan-melesat"
+      }
+    ]
+  },
+  {
+    "id": "konten-autentik-apa-adanya",
+    "nama": "Konten autentik apa adanya (Reali-TEA)",
+    "deskripsi": "Laporan TikTok Next 2026 menyebut audiens mencari konten yang manusiawi dan jujur, termasuk humor dan ketidaksempurnaan, serta menyarankan brand tidak mengunci konten berbulan-bulan sebelumnya karena percakapan berubah tiap minggu.",
+    "contohEksekusi": "Warung kuliner memposting video di balik dapur dan momen gagal masak yang lucu, lalu menanggapi komentar pembeli dengan video balasan.",
+    "cocokUntuk": ["kuliner", "kerajinan", "jasa", "umum"],
+    "platform": ["tiktok", "instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "TikTok Newsroom — Introducing TikTok Next 2026: trend forecast for marketers (14 Jan 2026)",
+        "url": "https://newsroom.tiktok.com/introducing-tiktok-next-2026-our-trend-forecast-for-marketers-for-the-year-ahead?lang=en"
+      }
+    ]
+  },
+  {
+    "id": "konten-jawab-pertanyaan-tips",
+    "nama": "Konten jawab pertanyaan dan tips (pencarian di TikTok)",
+    "deskripsi": "TikTok Next 2026 menyebut pengguna mencari tips, trik, dan jawaban lewat TikTok sambil membaca komentar. Konten yang menjawab pertanyaan mudah ditemukan; We Are Social juga mencatat media sosial hampir menyamai mesin pencari untuk penemuan merek di Indonesia.",
+    "contohEksekusi": "Jasa laundry membuat seri \"Cara hilangkan noda X\", atau toko skincare membuat \"Urutan skincare pagi\", dengan teks layar dan caption memuat kata kunci yang dicari orang.",
+    "cocokUntuk": ["jasa", "kecantikan", "kuliner", "umum"],
+    "platform": ["tiktok", "instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "TikTok Newsroom — Introducing TikTok Next 2026 (14 Jan 2026)",
+        "url": "https://newsroom.tiktok.com/introducing-tiktok-next-2026-our-trend-forecast-for-marketers-for-the-year-ahead?lang=en"
+      },
+      {
+        "judul": "We Are Social — Digital 2026: top digital and social media trends in Indonesia (11 Nov 2025)",
+        "url": "https://wearesocial.com/id/blog/2025/11/digital-2026-top-digital-and-social-media-trends-in-indonesia/"
+      }
+    ]
+  },
+  {
+    "id": "demo-nyata-review-komunitas",
+    "nama": "Demo produk nyata dan rekomendasi komunitas (Emotional ROI)",
+    "deskripsi": "Menurut TikTok Next 2026, pembeli makin menimbang nilai emosional dan sering melihat opini kreator dulu. Format yang cocok: demo produk nyata, review kreator, dan rekomendasi hasil komunitas.",
+    "contohEksekusi": "Brand kosmetik membuat video \"pemakaian 7 hari\" dan hitungan \"biaya per pakai\", lalu menyusun kumpulan review pelanggan.",
+    "cocokUntuk": ["kecantikan", "fashion", "kuliner", "anak_keluarga"],
+    "platform": ["tiktok", "instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "TikTok Newsroom — Introducing TikTok Next 2026 (14 Jan 2026)",
+        "url": "https://newsroom.tiktok.com/introducing-tiktok-next-2026-our-trend-forecast-for-marketers-for-the-year-ahead?lang=en"
+      }
+    ]
+  },
+  {
+    "id": "storytelling-edukasi-nilai-produk",
+    "nama": "Storytelling dan edukasi nilai produk (bukan hard-sell)",
+    "deskripsi": "Menceritakan filosofi, asal-usul, atau identitas produk dinilai lebih efektif membangun kepercayaan daripada promosi langsung. Artikel Good News From Indonesia mencontohkan penjual batik yang menjelaskan makna motif.",
+    "contohEksekusi": "Pengrajin batik menjelaskan makna motif dan proses canting di Reels atau TikTok, dengan ajakan beli lembut di akhir.",
+    "cocokUntuk": ["kerajinan", "fashion", "kuliner", "hampers_hadiah"],
+    "platform": ["instagram", "tiktok"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Good News From Indonesia — Strategi digital marketing UMKM 2026: dari fundamental ke eksekusi (9 Des 2025)",
+        "url": "https://ceritakawan.goodnewsfromindonesia.id/ekonomi-desa/strategi-digital-marketing-umkm-2026-dari-fundamental-ke-eksekusi"
+      }
+    ]
+  },
+  {
+    "id": "reels-proses-produksi",
+    "nama": "Reels edukasi proses produksi",
+    "deskripsi": "Reels yang menunjukkan proses di balik produk, mis. panen dan penyaringan. Selular melaporkan produsen madu Imago Raw Honey memakai Reels edukasi dan mengaitkannya dengan naiknya kesadaran merek dan penjualan.",
+    "contohEksekusi": "Produsen madu atau kopi mengunggah Reels proses panen, penyaringan, dan pengemasan dengan teks singkat tiap langkah.",
+    "cocokUntuk": ["kuliner", "kerajinan", "kecantikan"],
+    "platform": ["instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Selular — Meta latih UMKM Indonesia manfaatkan AI untuk perluas pasar (9 Jul 2026)",
+        "url": "https://selular.id/2026/07/meta-latih-umkm-indonesia-manfaatkan-ai-untuk-perluas-pasar/"
+      }
+    ]
+  },
+  {
+    "id": "reels-series-bersambung",
+    "nama": "Reels berseri (Series, masih uji coba Meta)",
+    "deskripsi": "Meta dilaporkan menguji fitur Series untuk mengelompokkan Reels menjadi serial episodik di profil. Artikel tidak menyebut ketersediaan di Indonesia, jadi pakai sebagai format konten berseri, bukan mengandalkan fitur resminya.",
+    "contohEksekusi": "Kedai kopi membuat \"Seri Resep 5 Menit\" dengan satu menu per episode dan nomor episode di cover agar orang menonton berurutan.",
+    "cocokUntuk": ["kuliner", "kerajinan", "jasa", "kecantikan"],
+    "platform": ["instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "JawaPos — Meta uji fitur Series di Reels, nonton konten bersambung (3 Jun 2026)",
+        "url": "https://www.jawapos.com/teknologi/2606030070/meta-uji-fitur-series-di-reels-pengguna-bisa-nonton-konten-bersambung-layaknya-serial"
+      }
+    ]
+  },
+  {
+    "id": "tag-produk-di-reels",
+    "nama": "Tag produk afiliasi di Reels (tanpa link in bio)",
+    "deskripsi": "Katadata melaporkan Meta memperluas program afiliasi dengan tag produk di konten termasuk Reels, dengan label \"Memenuhi Syarat untuk Komisi\" dan Shopee sebagai mitra retailer. Ini membuka jalur kolaborasi kreator untuk UMKM; ketersediaan spesifik di Instagram Indonesia belum disebut jelas.",
+    "contohEksekusi": "UMKM mengirim sampel ke kreator mikro lokal yang menandai produk Shopee di Reels review, lalu toko membagikan ulang Reels itu.",
+    "cocokUntuk": ["fashion", "kecantikan", "kuliner", "kerajinan"],
+    "platform": ["instagram", "shopee"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Katadata — Induk Facebook dan Instagram beri komisi Rp432 miliar sebulan ke kreator (13 Agu 2026)",
+        "url": "https://katadata.co.id/digital/e-commerce/6a7db31e388ec/induk-facebook-dan-instagram-beri-komisi-rp-432-miliar-sebulan-ke-kreator-konten"
+      }
+    ]
+  },
+  {
+    "id": "whatsapp-status-katalog-promo-kilat",
+    "nama": "WhatsApp Status dan katalog untuk promo kilat",
+    "deskripsi": "Status dan broadcast dipakai untuk promo singkat yang mengandalkan urgensi waktu, sementara katalog dalam chat mengurangi tanya-jawab berulang. Gizmologi menyarankannya untuk paket berbuka dan hampers; Viva menyebut balasan cepat membantu layanan lebih personal.",
+    "contohEksekusi": "Katering mengunggah Status \"Paket buka puasa, sisa 20 porsi, PO sampai pukul 15.00\" dan menautkan katalog menu.",
+    "cocokUntuk": ["kuliner", "hampers_hadiah", "fashion", "jasa"],
+    "platform": ["wa_story"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Gizmologi — Fitur WhatsApp Business untuk UMKM saat Ramadan (9 Feb 2026)",
+        "url": "https://gizmologi.id/news/fitur-whatsapp-business-umkm-ramadan/?noamp=mobile"
+      },
+      {
+        "judul": "Viva — Cuma modal WhatsApp, jualan UMKM bisa melejit (4 Des 2025)",
+        "url": "https://www.viva.co.id/bisnis/1865767-cuma-modal-whatsapp-jualan-umkm-bisa-melejit"
+      }
+    ]
+  },
+  {
+    "id": "chat-sebagai-etalase-agen-ai",
+    "nama": "Chat sebagai etalase: WhatsApp Business dengan agen AI",
+    "deskripsi": "Meta mengumumkan Meta Business Agent untuk bisnis Indonesia di WhatsApp Business; agen ini dapat merekomendasikan produk dari katalog dan melayani 24 jam (klaim Meta). Konten UMKM perlu mengarahkan calon pembeli ke chat.",
+    "contohEksekusi": "Salon atau jasa menaruh ajakan \"Chat untuk booking\" di Story dan Reels, lalu melayani lewat WhatsApp Business dengan katalog dan balasan otomatis.",
+    "cocokUntuk": ["jasa", "kecantikan", "kuliner", "fashion"],
+    "platform": ["wa_story", "instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Katadata — WhatsApp buka agen AI 24 jam, UMKM bisa layani pelanggan tanpa tambah staf (11 Agu 2026)",
+        "url": "https://katadata.co.id/digital/teknologi/6a7ac1822cbd4/whatsapp-buka-agen-ai-24-jam-umkm-bisa-layani-pelanggan-tanpa-tambah-staf"
+      }
+    ]
+  },
+  {
+    "id": "discovery-commerce-video-live-afiliasi",
+    "nama": "Discovery commerce: video pendek + LIVE + afiliasi",
+    "deskripsi": "Pembeli kini menemukan produk lewat video pendek, LIVE, dan rekomendasi kreator, bukan hanya lewat pencarian di etalase. Fortune IDN melaporkan pesanan UMKM dari LIVE naik 59%, video pendek 135%, dan afiliasi 170% pada Q1 2026 (klaim platform).",
+    "contohEksekusi": "Batik lokal membuat video pendek rutin, menjadwalkan sesi LIVE mingguan, dan mengajak kreator afiliasi mengulas produknya.",
+    "cocokUntuk": ["fashion", "kerajinan", "kuliner", "kecantikan"],
+    "platform": ["tiktok", "shopee"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Fortune IDN — Tren discovery commerce menguat, pesanan UMKM lokal naik 57% (22 Sep 2026)",
+        "url": "https://www.fortuneidn.com/business/tren-discovery-commerce-menguat-pesanan-umkm-di-lokal-naik-57-00-4vfn9-0s5ssd"
+      }
+    ]
+  },
+  {
+    "id": "konten-kampanye-ramadan-lebaran",
+    "nama": "Konten bertema Ramadan dan Lebaran dipadu iklan",
+    "deskripsi": "Konten dibuat mengikuti suasana Ramadan dan Lebaran, dipadukan dengan konten organik dan iklan berbayar. Medcom mencatat dua UMKM mengaku penjualan naik tiga kali lipat dan lebih dari dua kali lipat saat Ramadan 2026 dengan pendekatan ini.",
+    "contohEksekusi": "Brand sepatu membuat konten \"sepatu nyaman untuk silaturahmi\"; produsen camilan rutin membuat konten proses produksi bertema Ramadan.",
+    "cocokUntuk": ["fashion", "kuliner", "hampers_hadiah", "anak_keluarga"],
+    "platform": ["tiktok", "instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Medcom — Strategi digital UMKM lokal raih lonjakan penjualan di TikTok selama Ramadan 2026 (14 Mar 2026)",
+        "url": "https://www.medcom.id/ekonomi/bisnis/4ba1oZ2b-gunakan-strategi-digital-umkm-lokal-raih-lonjakan-penjualan-di-tiktok-selama-ramadan-2026"
+      }
+    ]
+  },
+  {
+    "id": "ugc-review-jujur-pelanggan",
+    "nama": "Review jujur pelanggan (UGC)",
+    "deskripsi": "Merujuk survei YouGov, 54% konsumen Indonesia lebih percaya review pengguna daripada influencer dan 60% menilai review jujur paling meyakinkan. Review pelanggan nyata layak didorong dan ditampilkan.",
+    "contohEksekusi": "Minta pembeli mengirim foto atau video pemakaian apa adanya, lalu repost dengan izin di Story atau halaman produk.",
+    "cocokUntuk": ["umum", "kuliner", "fashion", "kecantikan"],
+    "platform": ["instagram", "tiktok"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Good News From Indonesia — Indonesia paling percaya konten review pengguna dibanding influencer (13 Jul 2025)",
+        "url": "https://www.goodnewsfromindonesia.id/indonesiana/ekonomi/indonesia-paling-percaya-konten-review-pengguna-dibanding-influencer-ungguli-thailand-dan-singapura"
+      }
+    ]
+  },
+  {
+    "id": "di-balik-layar-produksi-harian",
+    "nama": "Konten di balik layar produksi harian",
+    "deskripsi": "Menampilkan proses produksi dan cara penyajian dari kegiatan sehari-hari membangun kepercayaan tanpa biaya promosi besar. RRI melaporkan sebuah usaha lauk beku mendapat pembeli pertama dari luar lingkaran pertemanan lewat konten organik di Threads.",
+    "contohEksekusi": "Usaha lauk beku merekam proses memasak berdua dan cara menyajikan produk, lalu mengunggahnya di Instagram dan Threads.",
+    "cocokUntuk": ["kuliner", "kerajinan", "jasa"],
+    "platform": ["instagram"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "RRI Palembang — Konten sosmed dongkrak penjualan UMKM (27 Jun 2026)",
+        "url": "https://rri.co.id/palembang/umkm/2522058/konten-sosmed-dongkrak-penjualan-umkm"
+      }
+    ]
+  },
+  {
+    "id": "ai-bantu-ide-caption-video",
+    "nama": "AI untuk ide, caption, dan konsep video pendek",
+    "deskripsi": "Katadata menyebut AI dapat mengolah informasi produk menjadi ide, caption, dan konsep video pendek sesuai kanal, dengan hasil yang tetap perlu diperiksa manusia. Investortrust menambahkan alur: tentukan pesan dulu, baru karakter, latar, dan storyboard.",
+    "contohEksekusi": "Masukkan deskripsi produk ke AI untuk membuat caption beda per kanal dan 3 konsep video pendek, lalu edit dan setujui sendiri sebelum diunggah.",
+    "cocokUntuk": ["umum", "kuliner", "fashion", "jasa"],
+    "platform": ["instagram", "tiktok"],
+    "tanggalKurasi": "2026-11-30",
+    "sumber": [
+      {
+        "judul": "Katadata — 7 contoh AI agent untuk UMKM dan cara menggunakannya",
+        "url": "https://katadata.co.id/amp/lifestyle/varia/6aa54368de69c/7-contoh-ai-agent-untuk-umkm-dan-cara-menggunakannya"
+      },
+      {
+        "judul": "Investortrust — AI buka peluang UMKM produksi konten berkualitas tanpa modal besar (16 Okt 2026)",
+        "url": "https://investortrust.id/business/119580/ai-buka-peluang-umkm-produksi-konten-berkualitas-tanpa-modal-besar"
+      }
+    ]
+  }
+]

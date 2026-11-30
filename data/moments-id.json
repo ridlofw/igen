@@ -1,0 +1,777 @@
+[
+  {
+    "id": "harbolnas-2026",
+    "nama": "Harbolnas 2026 (10–16 Desember)",
+    "tanggalMulai": "2026-12-10",
+    "tanggalSelesai": "2026-12-16",
+    "ideAngle": "Pemerintah dan idEA menetapkan Harbolnas 2026 pada 10–16 Desember. Siapkan paket bundling, voucher toko, dan LIVE harian; kategori lokal terlaris tahun lalu adalah fashion, perawatan pribadi, serta makanan dan minuman.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "kuliner",
+      "kerajinan",
+      "umum"
+    ],
+    "jenis": "belanja",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "RRI — Indonesia eyes stronger Q4 growth through Harbolnas 2026 (27 Agt 2026)",
+        "url": "https://rri.co.id/en/business/2684441/indonesia-eyes-stronger-q4-growth-through-harbolnas-2026"
+      },
+      {
+        "judul": "Journalarta — Harbolnas 2026 (7 Nov 2026)",
+        "url": "https://journalarta.com/news/2026/11/07/harbolnas-2026/"
+      }
+    ]
+  },
+  {
+    "id": "hari-ibu-2026",
+    "nama": "Hari Ibu 2026",
+    "tanggalMulai": "2026-12-22",
+    "tanggalSelesai": "2026-12-22",
+    "ideAngle": "Hari Ibu (22 Desember) cocok untuk konten ucapan dan paket hadiah untuk ibu. Tawarkan hampers, set perawatan, atau voucher layanan dengan pesan yang hangat, bukan diskon keras.",
+    "kategoriCocok": [
+      "hampers_hadiah",
+      "kecantikan",
+      "fashion",
+      "kuliner",
+      "kerajinan"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Wikisource — Keppres 316 Tahun 1959 tentang Hari-hari Nasional yang bukan hari libur",
+        "url": "https://id.wikisource.org/wiki/Pembaharuan_Keputusan_Presiden_Republik_Indonesia_Nomor_316_Tahun_1959"
+      }
+    ]
+  },
+  {
+    "id": "natal-akhir-tahun-2026",
+    "nama": "Natal dan libur akhir tahun 2026",
+    "tanggalMulai": "2026-12-24",
+    "tanggalSelesai": "2026-12-27",
+    "ideAngle": "Cuti bersama 24 Desember dan Natal 25 Desember membentuk libur panjang 24–27 Desember. Cocok untuk konten kumpul keluarga, hampers, dan kue; pastikan batas akhir pemesanan dan pengiriman jelas.",
+    "kategoriCocok": [
+      "kuliner",
+      "hampers_hadiah",
+      "fashion",
+      "anak_keluarga"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2026 (19 Sep 2025)",
+        "url": "https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026"
+      }
+    ]
+  },
+  {
+    "id": "tahun-baru-2027",
+    "nama": "Malam Tahun Baru dan Tahun Baru 2027",
+    "tanggalMulai": "2026-12-31",
+    "tanggalSelesai": "2027-01-01",
+    "ideAngle": "Libur Tahun Baru 1 Januari 2027. Konten refleksi dan resolusi 2027, promo awal tahun, dan stok menu atau paket perayaan.",
+    "kategoriCocok": [
+      "kuliner",
+      "jasa",
+      "fashion",
+      "umum"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      }
+    ]
+  },
+  {
+    "id": "gajian-bulanan",
+    "nama": "Pekan gajian (berulang tiap bulan)",
+    "tanggalMulai": "2027-01-25",
+    "tanggalSelesai": "2027-02-01",
+    "ideAngle": "Pola tanggal gajian: gaji induk ASN diterima sekitar tanggal 1 (praktik DJPB), dan platform menjalankan Gajian Sale sekitar tanggal 24–25. Tanggal bukan ketetapan tunggal, jadi anggap perkiraan. Entri ini contoh periode Januari 2027 dan berulang tiap bulan; jadwalkan promo dan pengingat \"gajian\" di rentang yang sama setiap bulan.",
+    "kategoriCocok": [
+      "umum",
+      "fashion",
+      "kuliner",
+      "kecantikan"
+    ],
+    "jenis": "musiman",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Kontan — Kampanye tanggal kembar dongkrak penjualan platform Tokopedia dan TikTok Shop (6 Nov 2025)",
+        "url": "https://industri.kontan.co.id/news/kampanye-tanggal-kembar-dongkrak-penjualan-platform-tokopedia-dan-tiktok-shop"
+      },
+      {
+        "judul": "KPPN Surabaya I (DJPB Kemenkeu) — Gaji pegawai",
+        "url": "https://djpb.kemenkeu.go.id/kppn/surabaya1/id/data-publikasi/artikel/3008-gaji-pegawai.html"
+      }
+    ]
+  },
+  {
+    "id": "imlek-2027",
+    "nama": "Tahun Baru Imlek 2578",
+    "tanggalMulai": "2027-02-05",
+    "tanggalSelesai": "2027-02-06",
+    "ideAngle": "Imlek 6 Februari 2027 (cuti bersama 5 Februari). Warna merah dan emas, kue keranjang, hampers, dan ucapan \"gong xi fa cai\" menarik untuk toko kuliner, fashion, dan hampers.",
+    "kategoriCocok": [
+      "kuliner",
+      "hampers_hadiah",
+      "fashion",
+      "kerajinan"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "ramadan-1448",
+    "nama": "Ramadan 1448 H",
+    "tanggalMulai": "2027-02-08",
+    "tanggalSelesai": "2027-03-09",
+    "ideAngle": "Perkiraan 1 Ramadan 8 Februari 2027 (BRIN: kriteria MABIMS, KHGT, dan Ummul Qura sama). Penetapan resmi menunggu keputusan Menteri Agama lewat sidang isbat. Mulai siapkan menu berbuka dan sahur, paket hampers, LIVE jam sahur, dan konten countdown.",
+    "kategoriCocok": [
+      "kuliner",
+      "hampers_hadiah",
+      "fashion",
+      "kecantikan",
+      "umum"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Metro TV — Prediksi awal Ramadan dan Lebaran 2027 versi BRIN (28 Sep 2026)",
+        "url": "https://www.metrotvnews.com/read/KYVC0XgP-prediksi-awal-ramadan-dan-lebaran-2027-versi-brin"
+      },
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      }
+    ]
+  },
+  {
+    "id": "belanja-lebaran-thr",
+    "nama": "Belanja Lebaran dan THR cair",
+    "tanggalMulai": "2027-02-24",
+    "tanggalSelesai": "2027-03-08",
+    "ideAngle": "THR wajib dibayar paling lambat 7 hari sebelum hari raya (SE Menaker 2026 menegaskan hal yang sama), sehingga daya beli naik sekitar akhir Februari sampai awal Maret 2027. Tanggal ini perkiraan hitungan dari Idul Fitri 10 Maret. Promo baju Lebaran, kue kering, parsel, dan batas akhir pesan.",
+    "kategoriCocok": [
+      "fashion",
+      "kuliner",
+      "hampers_hadiah",
+      "anak_keluarga",
+      "kecantikan"
+    ],
+    "jenis": "musiman",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Setneg — Edaran THR Keagamaan 2026: wajib dibayar penuh, tak boleh dicicil",
+        "url": "https://www.setneg.go.id/baca/index/terbitkan_edaran_thr_keagamaan_2026_menaker_harus_dibayar_penuh_tak_boleh_dicicil"
+      },
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      }
+    ]
+  },
+  {
+    "id": "nyepi-2027",
+    "nama": "Hari Suci Nyepi (Tahun Baru Saka 1949)",
+    "tanggalMulai": "2027-03-08",
+    "tanggalSelesai": "2027-03-08",
+    "ideAngle": "Libur Nyepi 8 Maret 2027. Relevan terutama untuk usaha di Bali atau pembeli Hindu: ucapan hormat, jadwal tutup toko, dan pengiriman yang dimajukan.",
+    "kategoriCocok": [
+      "umum",
+      "kerajinan",
+      "jasa"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "idul-fitri-1448",
+    "nama": "Idul Fitri 1448 H dan libur Lebaran",
+    "tanggalMulai": "2027-03-09",
+    "tanggalSelesai": "2027-03-15",
+    "ideAngle": "SKB menetapkan libur 10–11 Maret dengan cuti bersama 9, 12, dan 15 Maret 2027, tetapi tanggal Idul Fitri ditetapkan Menteri Agama (Muhammadiyah memperkirakan 9 Maret). Konten ucapan, open house, hampers; beri info jadwal libur toko dan pengiriman.",
+    "kategoriCocok": [
+      "kuliner",
+      "fashion",
+      "hampers_hadiah",
+      "anak_keluarga",
+      "umum"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "paskah-2027",
+    "nama": "Wafat Yesus Kristus dan Paskah 2027",
+    "tanggalMulai": "2027-03-25",
+    "tanggalSelesai": "2027-03-28",
+    "ideAngle": "Cuti bersama 25 Maret, Wafat Yesus Kristus 26 Maret, dan Paskah 28 Maret 2027. Libur panjang Paskah cocok untuk paket makanan keluarga, cokelat dan kue, serta dekorasi.",
+    "kategoriCocok": [
+      "kuliner",
+      "hampers_hadiah",
+      "anak_keluarga",
+      "kerajinan"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "hari-kartini-2027",
+    "nama": "Hari Kartini",
+    "tanggalMulai": "2027-04-21",
+    "tanggalSelesai": "2027-04-21",
+    "ideAngle": "Hari Kartini 21 April (bukan libur). Angkat cerita perempuan pelaku usaha, kebaya dan busana tradisional, atau promo khusus pelanggan perempuan dengan pesan pemberdayaan.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "kerajinan",
+      "jasa"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Detik — Hari Kartini diperingati tanggal berapa, simak juga sejarahnya",
+        "url": "https://news.detik.com/berita/d-7296110/hari-kartini-diperingati-tanggal-berapa-simak-juga-sejarahnya"
+      }
+    ]
+  },
+  {
+    "id": "idul-adha-1448",
+    "nama": "Idul Adha 1448 H",
+    "tanggalMulai": "2027-05-17",
+    "tanggalSelesai": "2027-05-18",
+    "ideAngle": "SKB menetapkan libur 17 Mei dengan cuti bersama 18 Mei 2027; tanggal final Idul Adha tetap ditetapkan Menteri Agama. Cocok untuk paket olahan daging dan masakan hari raya, serta hampers berbagi.",
+    "kategoriCocok": [
+      "kuliner",
+      "hampers_hadiah",
+      "fashion",
+      "anak_keluarga"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "waisak-2027",
+    "nama": "Hari Raya Waisak 2571 BE",
+    "tanggalMulai": "2027-05-19",
+    "tanggalSelesai": "2027-05-20",
+    "ideAngle": "Cuti bersama 19 Mei dan Waisak 20 Mei 2027, sehingga bersama Idul Adha terbentuk libur panjang 17–20 Mei. Konten staycation, kuliner, dan ucapan; siapkan stok dan pengiriman sebelum libur.",
+    "kategoriCocok": [
+      "kuliner",
+      "jasa",
+      "hampers_hadiah",
+      "umum"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "hari-lahir-pancasila-2027",
+    "nama": "Hari Lahir Pancasila",
+    "tanggalMulai": "2027-06-01",
+    "tanggalSelesai": "2027-06-01",
+    "ideAngle": "Libur 1 Juni 2027. Konten produk lokal dan kebanggaan Indonesia, atau kolaborasi UMKM sekitar.",
+    "kategoriCocok": [
+      "umum",
+      "kerajinan",
+      "fashion",
+      "kuliner"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "tahun-baru-islam-1449",
+    "nama": "1 Muharam (Tahun Baru Islam 1449 H)",
+    "tanggalMulai": "2027-06-06",
+    "tanggalSelesai": "2027-06-06",
+    "ideAngle": "1 Muharam 1449 H jatuh Minggu 6 Juni 2027 menurut SKB. Konten ucapan dan refleksi sederhana; cocok untuk produk busana muslim dan hampers.",
+    "kategoriCocok": [
+      "fashion",
+      "hampers_hadiah",
+      "kuliner"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "tahun-ajaran-baru-2027",
+    "nama": "Tahun ajaran baru 2027/2028",
+    "tanggalMulai": "2027-07-12",
+    "tanggalSelesai": "2027-07-31",
+    "ideAngle": "Perkiraan awal tahun ajaran 12 Juli 2027 dari situs kalender pendidikan nonresmi; kalender nasional resmi belum ditemukan dan jadwal ditetapkan daerah. Paket perlengkapan sekolah, seragam, bekal, dan promo orang tua.",
+    "kategoriCocok": [
+      "anak_keluarga",
+      "fashion",
+      "kuliner",
+      "jasa"
+    ],
+    "jenis": "musiman",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Datadikdasmen.com — Kalender pendidikan 2026/2027 (situs nonresmi)",
+        "url": "https://datadikdasmen.com/2026/06/kaldik-2026-2027.html"
+      }
+    ]
+  },
+  {
+    "id": "hari-anak-nasional-2027",
+    "nama": "Hari Anak Nasional",
+    "tanggalMulai": "2027-07-23",
+    "tanggalSelesai": "2027-07-23",
+    "ideAngle": "Keppres 44/1984 menetapkan 23 Juli sebagai Hari Anak Nasional (bukan libur). Promo produk anak, kegiatan keluarga, dan konten edukatif.",
+    "kategoriCocok": [
+      "anak_keluarga",
+      "kuliner",
+      "fashion",
+      "jasa"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Peraturan.go.id — Keppres 44 Tahun 1984 tentang Hari Anak Nasional",
+        "url": "https://peraturan.go.id/files/kp44-1984.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kemerdekaan-17-agustus-2027",
+    "nama": "HUT Kemerdekaan RI 17 Agustus",
+    "tanggalMulai": "2027-08-10",
+    "tanggalSelesai": "2027-08-17",
+    "ideAngle": "Proklamasi Kemerdekaan 17 Agustus 2027 (Selasa). Kampanye merah-putih, dekorasi dan perlengkapan lomba, merchandise, dan promo \"merdeka\" selama sepekan sebelumnya.",
+    "kategoriCocok": [
+      "umum",
+      "kerajinan",
+      "fashion",
+      "kuliner",
+      "anak_keluarga"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "maulid-nabi-2027",
+    "nama": "Maulid Nabi Muhammad SAW",
+    "tanggalMulai": "2027-08-15",
+    "tanggalSelesai": "2027-08-15",
+    "ideAngle": "Libur Maulid 15 Agustus 2027 (Minggu), berdekatan dengan 17 Agustus. Paket berkat dan makanan acara pengajian, busana muslim, dan ucapan.",
+    "kategoriCocok": [
+      "kuliner",
+      "fashion",
+      "hampers_hadiah"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  },
+  {
+    "id": "harpelnas-2027",
+    "nama": "Hari Pelanggan Nasional (Harpelnas)",
+    "tanggalMulai": "2027-09-04",
+    "tanggalSelesai": "2027-09-04",
+    "ideAngle": "Harpelnas diperingati 4 September (bukan libur; diresmikan sejak 2003 menurut Metro TV). Waktu tepat untuk berterima kasih ke pelanggan setia: voucher loyalitas, hadiah kejutan, dan menampilkan ulasan pelanggan.",
+    "kategoriCocok": [
+      "umum",
+      "kuliner",
+      "fashion",
+      "kecantikan",
+      "jasa"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Metro TV — Sejarah dan fakta Hari Pelanggan Nasional",
+        "url": "https://www.metrotvnews.com/read/kBVCaQW6-sejarah-dan-fakta-hari-pelanggan-nasional"
+      }
+    ]
+  },
+  {
+    "id": "tanggal-kembar-9-9-2027",
+    "nama": "Belanja tanggal kembar 9.9",
+    "tanggalMulai": "2027-09-09",
+    "tanggalSelesai": "2027-09-09",
+    "ideAngle": "Marketplace rutin membuat kampanye tanggal kembar (Kontan: Tokopedia dan TikTok Shop mengklaim kenaikan order rata-rata sekitar 45%; di 2026 Shopee, Tokopedia, dan Blibli berkampanye sampai 11.11). Jadwal resmi 9.9 2027 belum diumumkan platform. Siapkan voucher toko dan stok.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "kuliner",
+      "kerajinan",
+      "umum"
+    ],
+    "jenis": "belanja",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Kontan — Kampanye tanggal kembar dongkrak penjualan platform Tokopedia dan TikTok Shop (6 Nov 2025)",
+        "url": "https://industri.kontan.co.id/news/kampanye-tanggal-kembar-dongkrak-penjualan-platform-tokopedia-dan-tiktok-shop"
+      },
+      {
+        "judul": "Journalarta — Harbolnas 2026 (7 Nov 2026)",
+        "url": "https://journalarta.com/news/2026/11/07/harbolnas-2026/"
+      }
+    ]
+  },
+  {
+    "id": "tanggal-kembar-10-10-2027",
+    "nama": "Belanja tanggal kembar 10.10",
+    "tanggalMulai": "2027-10-10",
+    "tanggalSelesai": "2027-10-10",
+    "ideAngle": "Marketplace rutin membuat kampanye tanggal kembar (Kontan: Tokopedia dan TikTok Shop mengklaim kenaikan order rata-rata sekitar 45%; di 2026 Shopee, Tokopedia, dan Blibli berkampanye sampai 11.11). Jadwal resmi 10.10 2027 belum diumumkan platform. Siapkan voucher toko dan stok.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "kuliner",
+      "kerajinan",
+      "umum"
+    ],
+    "jenis": "belanja",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Kontan — Kampanye tanggal kembar dongkrak penjualan platform Tokopedia dan TikTok Shop (6 Nov 2025)",
+        "url": "https://industri.kontan.co.id/news/kampanye-tanggal-kembar-dongkrak-penjualan-platform-tokopedia-dan-tiktok-shop"
+      },
+      {
+        "judul": "Journalarta — Harbolnas 2026 (7 Nov 2026)",
+        "url": "https://journalarta.com/news/2026/11/07/harbolnas-2026/"
+      }
+    ]
+  },
+  {
+    "id": "tanggal-kembar-11-11-2027",
+    "nama": "Belanja tanggal kembar 11.11",
+    "tanggalMulai": "2027-11-11",
+    "tanggalSelesai": "2027-11-11",
+    "ideAngle": "Marketplace rutin membuat kampanye tanggal kembar (Kontan: Tokopedia dan TikTok Shop mengklaim kenaikan order rata-rata sekitar 45%; di 2026 Shopee, Tokopedia, dan Blibli berkampanye sampai 11.11). Jadwal resmi 11.11 2027 belum diumumkan platform. Siapkan voucher toko dan stok.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "kuliner",
+      "kerajinan",
+      "umum"
+    ],
+    "jenis": "belanja",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "Kontan — Kampanye tanggal kembar dongkrak penjualan platform Tokopedia dan TikTok Shop (6 Nov 2025)",
+        "url": "https://industri.kontan.co.id/news/kampanye-tanggal-kembar-dongkrak-penjualan-platform-tokopedia-dan-tiktok-shop"
+      },
+      {
+        "judul": "Journalarta — Harbolnas 2026 (7 Nov 2026)",
+        "url": "https://journalarta.com/news/2026/11/07/harbolnas-2026/"
+      }
+    ]
+  },
+  {
+    "id": "hari-kopi-internasional-2027",
+    "nama": "Hari Kopi Internasional",
+    "tanggalMulai": "2027-10-01",
+    "tanggalSelesai": "2027-10-01",
+    "ideAngle": "Hari Kopi Internasional 1 Oktober (ICO; disepakati negara anggota pada 2014). Konten proses seduh, promo biji kopi, atau kolaborasi kafe dan petani lokal.",
+    "kategoriCocok": [
+      "kuliner",
+      "kerajinan",
+      "hampers_hadiah"
+    ],
+    "jenis": "musiman",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "International Coffee Organization — International Coffee Day",
+        "url": "https://ico.org/international-coffee-day/"
+      }
+    ]
+  },
+  {
+    "id": "hari-batik-nasional-2027",
+    "nama": "Hari Batik Nasional",
+    "tanggalMulai": "2027-10-02",
+    "tanggalSelesai": "2027-10-02",
+    "ideAngle": "Keppres 33/2009 menetapkan 2 Oktober sebagai Hari Batik Nasional (bukan libur). Konten makna motif, ajakan berbatik, dan promo kain atau busana batik.",
+    "kategoriCocok": [
+      "fashion",
+      "kerajinan",
+      "hampers_hadiah"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Wikisource — Keppres 33 Tahun 2009 tentang Hari Batik Nasional",
+        "url": "https://id.wikisource.org/wiki/Keputusan_Presiden_Republik_Indonesia_Nomor_33_Tahun_2009"
+      }
+    ]
+  },
+  {
+    "id": "hari-sumpah-pemuda-2027",
+    "nama": "Hari Sumpah Pemuda",
+    "tanggalMulai": "2027-10-28",
+    "tanggalSelesai": "2027-10-28",
+    "ideAngle": "Hari Sumpah Pemuda 28 Oktober (bukan libur). Konten kreatif anak muda, kolaborasi dengan komunitas lokal, dan promo untuk pelajar dan mahasiswa.",
+    "kategoriCocok": [
+      "fashion",
+      "kuliner",
+      "jasa",
+      "umum"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Wikisource — Keppres 316 Tahun 1959 tentang Hari-hari Nasional yang bukan hari libur",
+        "url": "https://id.wikisource.org/wiki/Pembaharuan_Keputusan_Presiden_Republik_Indonesia_Nomor_316_Tahun_1959"
+      }
+    ]
+  },
+  {
+    "id": "hari-pahlawan-2027",
+    "nama": "Hari Pahlawan",
+    "tanggalMulai": "2027-11-10",
+    "tanggalSelesai": "2027-11-10",
+    "ideAngle": "Hari Pahlawan 10 November (bukan libur). Cerita \"pahlawan\" di sekitar usaha seperti pengrajin dan pekerja, kampanye #BeliLokal, dan konten bernuansa sejarah.",
+    "kategoriCocok": [
+      "umum",
+      "kerajinan",
+      "fashion",
+      "kuliner"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Wikisource — Keppres 316 Tahun 1959 tentang Hari-hari Nasional yang bukan hari libur",
+        "url": "https://id.wikisource.org/wiki/Pembaharuan_Keputusan_Presiden_Republik_Indonesia_Nomor_316_Tahun_1959"
+      }
+    ]
+  },
+  {
+    "id": "hari-guru-nasional-2027",
+    "nama": "Hari Guru Nasional",
+    "tanggalMulai": "2027-11-25",
+    "tanggalSelesai": "2027-11-25",
+    "ideAngle": "Keppres 78/1994 menetapkan 25 November sebagai Hari Guru Nasional (bukan libur). Paket hadiah untuk guru, hampers, dan promo khusus guru.",
+    "kategoriCocok": [
+      "hampers_hadiah",
+      "kuliner",
+      "kecantikan",
+      "jasa"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Wikisource — Keppres 78 Tahun 1994 tentang Hari Guru Nasional",
+        "url": "https://id.wikisource.org/wiki/Keputusan_Presiden_Republik_Indonesia_Nomor_78_Tahun_1994"
+      }
+    ]
+  },
+  {
+    "id": "black-friday-2027",
+    "nama": "Black Friday 2027",
+    "tanggalMulai": "2027-11-26",
+    "tanggalSelesai": "2027-11-26",
+    "ideAngle": "Black Friday jatuh pada Jumat setelah Thanksgiving AS (25 November), yaitu 26 November 2027. Jadwal promo platform di Indonesia belum diumumkan, jadi pakai sebagai perkiraan: promo kilat dan bundling.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "umum"
+    ],
+    "jenis": "belanja",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "CalendarDate — Black Friday 2027",
+        "url": "https://www.calendardate.com/black_friday_2027.htm"
+      }
+    ]
+  },
+  {
+    "id": "harbolnas-2027",
+    "nama": "Harbolnas 2027",
+    "tanggalMulai": "2027-12-10",
+    "tanggalSelesai": "2027-12-16",
+    "ideAngle": "Jadwal Harbolnas 2027 belum diumumkan. Perkiraan memakai pola 2026 (10–16 Desember, diumumkan Agustus). Mulai kumpulkan stok, bundling, dan konten LIVE sejak awal Desember.",
+    "kategoriCocok": [
+      "fashion",
+      "kecantikan",
+      "kuliner",
+      "kerajinan",
+      "umum"
+    ],
+    "jenis": "belanja",
+    "statusTanggal": "perkiraan",
+    "sumber": [
+      {
+        "judul": "RRI — Indonesia eyes stronger Q4 growth through Harbolnas 2026 (27 Agt 2026)",
+        "url": "https://rri.co.id/en/business/2684441/indonesia-eyes-stronger-q4-growth-through-harbolnas-2026"
+      },
+      {
+        "judul": "Journalarta — Harbolnas 2026 (7 Nov 2026)",
+        "url": "https://journalarta.com/news/2026/11/07/harbolnas-2026/"
+      }
+    ]
+  },
+  {
+    "id": "hari-ibu-2027",
+    "nama": "Hari Ibu 2027",
+    "tanggalMulai": "2027-12-22",
+    "tanggalSelesai": "2027-12-22",
+    "ideAngle": "Hari Ibu 22 Desember 2027 (Keppres 316/1959, bukan libur). Paket hadiah untuk ibu, ucapan hangat, dan konten cerita ibu pelaku usaha.",
+    "kategoriCocok": [
+      "hampers_hadiah",
+      "kecantikan",
+      "fashion",
+      "kuliner",
+      "kerajinan"
+    ],
+    "jenis": "hari_nasional",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Wikisource — Keppres 316 Tahun 1959 tentang Hari-hari Nasional yang bukan hari libur",
+        "url": "https://id.wikisource.org/wiki/Pembaharuan_Keputusan_Presiden_Republik_Indonesia_Nomor_316_Tahun_1959"
+      }
+    ]
+  },
+  {
+    "id": "natal-2027",
+    "nama": "Natal 2027 dan libur akhir tahun",
+    "tanggalMulai": "2027-12-24",
+    "tanggalSelesai": "2027-12-26",
+    "ideAngle": "Cuti bersama 24 Desember dan Natal 25 Desember 2027 (Sabtu), diikuti Isra Mikraj 26 Desember. Hampers, kue, dan dekorasi; tutup pemesanan lebih awal.",
+    "kategoriCocok": [
+      "kuliner",
+      "hampers_hadiah",
+      "fashion",
+      "anak_keluarga"
+    ],
+    "jenis": "hari_raya",
+    "statusTanggal": "pasti",
+    "sumber": [
+      {
+        "judul": "Setneg — Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027 (15 Sep 2026)",
+        "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      },
+      {
+        "judul": "Kemenko PMK — Pemerintah tetapkan 18 hari libur nasional dan 8 cuti bersama 2027 (16 Sep 2026)",
+        "url": "https://www.kemenkopmk.go.id/index.php/node/6444"
+      }
+    ]
+  }
+]

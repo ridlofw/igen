@@ -118,3 +118,22 @@ Run penuh 1× (8 request), lalu uji ulang **hanya** `gemini-4-hydrogen` 1× kare
   - S7/S8: preview editor memakai warna mentah; render poster final sebaiknya tetap menjaga kontras (lihat `ConceptPoster`).
   - Refine **live** belum diuji dengan API asli (hemat kuota); jalur live memakai `generateJson` yang sama dengan `/expand` yang sudah teruji di S2.
   - Kredit hanya di localStorage (bisa diakali); logika paket/top-up = S10.
+
+---
+
+## S6 — Data Kurasi: Tren & Kalender Momen — SELESAI 30 Nov 2026
+- **Dibuat (hanya 4 file, tidak menyentuh `lib/schemas.ts` supaya tidak bentrok dengan sesi paralel):**
+  - `data/trends.json` — **20 tren** `{id, nama, deskripsi, contohEksekusi, cocokUntuk[], platform[], tanggalKurasi, sumber[{judul,url}]}`; `tanggalKurasi` = 2026-11-30. `platform` memakai enum `PLATFORMS` S2 (`instagram|tiktok|shopee|wa_story`).
+  - `data/moments-id.json` — **33 momen** Des 2026–Des 2027 `{id, nama, tanggalMulai, tanggalSelesai, ideAngle, kategoriCocok[], jenis, statusTanggal, sumber[]}`. Dua field tambahan di luar brief: `jenis` (`hari_raya|hari_nasional|belanja|musiman`) dan `statusTanggal` (`pasti|perkiraan`).
+  - `lib/curated.ts` — skema Zod (`Trend`, `TrendList`, `Moment`, `MomentList`, `BUSINESS_CATEGORIES`), **pemuat `loadTrends()` / `loadMoments()`** (validasi Zod tiap dimuat) dan `momentsBetween(moments, from, to)`. **S7 pakai fungsi-fungsi ini**, jangan impor JSON mentah. `BUSINESS_CATEGORIES` = `kuliner|fashion|kecantikan|kerajinan|jasa|hampers_hadiah|anak_keluarga|umum` (dipakai `cocokUntuk` & `kategoriCocok`; belum ada padanannya di wizard S3 — S7 perlu memetakan jenis usaha → kategori ini).
+  - `lib/curated.test.ts` — 13 test (skema, 20–30 tren, id unik, jendela tanggal, penolakan data rusak, `momentsBetween`, serta **tanggal-tanggal SKB dipatok sebagai regression guard**).
+- **Aturan `statusTanggal`:** `pasti` = tanggal tetap/resmi di SKB atau peraturan. `perkiraan` = (a) **Ramadan, Idul Fitri, Idul Adha 1448 H** — SKB 3 Menteri (Setneg 15 Sep 2026) menyatakan ketiganya "ditetapkan dengan Keputusan Menteri Agama"; belum ada keputusan itu, jadi tanggal SKB (libur Idul Fitri 10–11 Mar, Idul Adha 17 Mei) dan prediksi BRIN (1 Ramadan 8 Feb 2027; Muhammadiyah/KHGT memperkirakan Idul Fitri 9 Mar) dicatat sebagai perkiraan; (b) jadwal promo yang belum diumumkan: Harbolnas 2027, 9.9/10.10/11.11, Black Friday; (c) pola gajian & THR (turunan hitungan), dan tahun ajaran baru. Hanya Harbolnas 2026 (10–16 Des, Mendag 27 Agt 2026) yang `pasti`.
+- **Verifikasi sumber:** semua 40 URL unik dibuka dan memberi HTTP 200 (skrip fetch di luar repo) + cek kata kunci isi untuk 29 halaman; sumber hari libur 2027 (Setneg + Kemenko PMK) dan BRIN/Harbolnas/TikTok Next/Kontan/Gizmologi dibaca langsung di browser pane. Tiga URL berpindah sehingga disimpan di alamat akhirnya (goodnewsfromindonesia review pengguna, Katadata "7 contoh AI agent", investortrust tanpa `www`).
+- **Dibuang/tidak dimasukkan karena tak terverifikasi:** Hari Valentine (sumber hanya hasil pencarian, 403), Hari Pendidikan Nasional (dasar hukum 2 Mei tidak jelas — Keppres 316/1959 menulis 8 Mei), Trial Reels (sumber 2024), WhatsApp Channel/Broadcast, Cyber Monday 2027, Isra Mikraj, Hari Buruh, Kenaikan Yesus. Hari Kartini 21 April bersumber artikel Detik (dasar hukum Keppres 108/1964 tidak terbaca di scan).
+- **Catatan jujur untuk sesi berikutnya:**
+  - Angka kinerja (naik 60%, 130%, dst.) di `deskripsi` adalah **klaim platform** (Tokopedia/TikTok Shop/Shopee/Meta), bukan audit independen; deskripsi sudah memberi label itu. Jangan dikutip sebagai fakta di UI tanpa label.
+  - `tahun-ajaran-baru-2027` bersumber situs nonresmi (kalender daerah berbeda-beda) → `perkiraan`. `harpelnas` hanya bersumber Metro TV (tak ada Keppres).
+  - Jadwal sidang isbat 1448 H belum ada; periksa ulang `ramadan-1448`, `idul-fitri-1448`, `idul-adha-1448` setelah Kemenag memutuskan (Feb 2027).
+  - Tren "Reels berseri (Series)" masih uji coba Meta dan tag produk Reels belum jelas untuk Indonesia — dicatat di deskripsinya.
+  - **Bukan "real-time"**: ini dataset kurasi 30 Nov 2026 (Bagian 4.4 plan). Tidak ada UI (sesuai brief).
+- **Hasil uji:** `npx vitest run` 101/101 (6 file), `tsc --noEmit` bersih, `npm run lint` bersih, `npm run build` lulus.
