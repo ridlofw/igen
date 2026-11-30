@@ -128,3 +128,27 @@
     @apply font-sans;
   }
 }
+/* --- Cetak / Simpan sebagai PDF (S5): /brand/[id]/print --- */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-avoid {
+    break-inside: avoid;
+  }
+  .print-page-break {
+    break-before: page;
+  }
+  .print-heading {
+    break-after: avoid;
+  }
+}

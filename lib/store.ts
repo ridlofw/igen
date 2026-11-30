@@ -72,6 +72,8 @@ type RupaActions = {
     id: string,
     patch: Partial<Omit<StoredBrand, "id" | "createdAt">> | ((b: StoredBrand) => Partial<StoredBrand>),
   ) => void;
+  /** Impor brand utuh dari berkas JSON (S5): versi dipertahankan, id baru jika sudah dipakai, jadi brand aktif. */
+  importBrand: (brand: StoredBrand) => string;
   /** Simpan snapshot Brand Kit saat ini sebagai versi baru. Mengembalikan label versi. */
   saveVersion: (id: string, label?: string) => string | null;
   /**
@@ -149,6 +151,12 @@ export const useRupaStore = create<RupaStore>()(
           versions: [{ id: newId({}), savedAt: at, label: "Versi awal", kit: input.kit }],
         };
         set((s) => ({ brands: { ...s.brands, [id]: brand }, activeBrandId: id }));
+        return id;
+      },
+
+      importBrand: (brand) => {
+        const id = get().brands[brand.id] ? newId(get().brands) : brand.id;
+        set((s) => ({ brands: { ...s.brands, [id]: { ...brand, id } }, activeBrandId: id }));
         return id;
       },
 

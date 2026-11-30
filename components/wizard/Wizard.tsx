@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, RefreshCw, Sparkles, TriangleExclamationPoint, W
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ImportBrandButton } from "@/components/brand/ImportBrandButton";
 import { Button } from "@/components/ui/button";
 import { exampleConcepts, fetchConcepts, FriendlyError } from "@/lib/brand-client";
 import { buildPalette } from "@/lib/color";
@@ -177,6 +178,7 @@ export function Wizard() {
           <button type="button" onClick={fillExample} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-amber-700 hover:bg-amber-50">
             <Wand className="size-4" aria-hidden /> Isi dengan contoh “Kopi Senja”
           </button>
+          <ImportBrandButton />
           {(step > 0 || draft.businessName) && (
             <button type="button" onClick={resetWizard} className="min-h-11 rounded-lg px-2 text-sm text-muted-foreground hover:bg-muted">
               Mulai dari awal
