@@ -267,5 +267,6 @@ TTS/voice over bonus **tidak dikerjakan atas permintaan user** (tidak ada `app/a
   - Rumus 3 kata/dtk dan batas 12 kata hook adalah heuristik RUPA, bukan aturan platform. Durasi maksimum WA Story/Shopee Video tidak diverifikasi di sini; naskah selalu 15–30 dtk, vertikal 9:16.
   - Unduh lewat dialog "Simpan sebagai" browser sungguhan tidak diklik manual (anchor disadap, seperti S5/S8).
   - Bonus TTS dilewati: tombol "Dengarkan voice over" dan `/api/tts` belum ada.
+- **Perbaikan susulan S9 (commit kedua, setelah review):** (1) header `BrandEditor` meluber di HP 375 px sejak tautan baru ditambahkan (pil "Naskah Video" terpotong) → baris tombol diberi `flex-wrap`; dicek ulang: `scrollWidth` = 375, semua pil terlihat. `/studio/ideas` setelah "Cari ide" juga tanpa scroll horizontal, dan tautan asli "Buat naskah video" (`?idea=2`) memilih ide yang benar. (2) hasil `fallback` TIDAK lagi menimpa `rupa-last-script` (sebelumnya contoh gratis bisa menggantikan naskah berbayar saat "Buat ulang" gagal); diuji: setelah fallback tersimulasi, `savedAt`/`source` di localStorage tidak berubah dan kredit tetap.
 - **Catatan untuk sesi berikutnya**
   - S10: `CREDIT_COST.script` = 2 dan `voiceover` = 3 sudah ada; halaman `/pricing` belum ada. S11: uji live S9 memakai 1 request workhorse.

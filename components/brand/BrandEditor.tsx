@@ -268,7 +268,7 @@ export function BrandEditor({ brand }: { brand: StoredBrand }) {
               Brand Kit · konsep “{brand.concept.conceptName}” · {brand.kit.mood}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium" data-testid="credits">
               <Coins className="size-4 text-amber-600" aria-hidden /> {credits} kredit
             </span>

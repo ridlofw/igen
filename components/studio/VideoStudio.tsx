@@ -117,7 +117,8 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
       );
       if (res.source !== "fallback" && !useRupaStore.getState().spendCredits(CREDIT_COST.script)) return setError("Kreditmu habis.");
       setResult({ script: res.data, source: res.source, goal });
-      saveLastScript({ brandId: brand.id, savedAt: new Date().toISOString(), source: res.source, goal, script: res.data });
+      // Contoh fallback (gratis) tidak boleh menimpa naskah berbayar yang tersimpan; ia hanya tampil di halaman.
+      if (res.source !== "fallback") saveLastScript({ brandId: brand.id, savedAt: new Date().toISOString(), source: res.source, goal, script: res.data });
     } catch (e) {
       if (!isAbort(e)) setError(friendly(e));
     } finally {
