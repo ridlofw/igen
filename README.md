@@ -126,10 +126,10 @@ flowchart TB
 - **Node.js `24.x`** dan `npm`
 
 ### 1. Instalasi & Konfigurasi Environment
-Masuk ke direktori aplikasi `igen/`:
+Masuk ke direktori aplikasi `rupa/`:
 
 ```bash
-cd igen
+cd rupa
 npm install
 cp .env.example .env.local
 ```
@@ -182,7 +182,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser. Cek status serve
 
 ## ▲ Panduan Singkat Deploy ke Vercel
 
-1. **Pastikan seluruh perubahan sudah di-commit** dan di-push ke repository GitHub (disarankan menjadikan isi folder `igen/` sebagai root repository GitHub; jika folder induk yang di-push, atur **Root Directory** di Vercel ke `igen`).
+1. **Pastikan seluruh perubahan sudah di-commit** dan di-push ke repository GitHub (disarankan menjadikan isi folder `rupa/` sebagai root repository GitHub; jika folder induk yang di-push, atur **Root Directory** di Vercel ke `rupa`).
 2. **Import repository di [Vercel](https://vercel.com/new)** (Framework Preset: **Next.js**, Node.js Version: **24.x**).
 3. **Atur Environment Variables di Vercel Project Settings:**
    - **Untuk Demo Mode Mock (paling aman tanpa kuota API):**
@@ -211,7 +211,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser. Cek status serve
 ## 📁 Struktur Proyek
 
 ```text
-igen/
+rupa/
 ├── app/
 │   ├── api/                  # Route Handlers (/health, /unlock, /brand/*, /trends/*, /ideas, /caption, /score, /script)
 │   ├── brand/[id]/           # Editor Brand Kit, Guideline, & halaman Print PDF
