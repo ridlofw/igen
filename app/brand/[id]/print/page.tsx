@@ -6,6 +6,7 @@ import { ArrowLeft, Lock, Printer } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { DemoAuthGate } from "@/components/auth/DemoAuthGate";
 import { BrowserOnly, PageSkeleton } from "@/components/BrowserOnly";
 import { GuidelineDocument } from "@/components/brand/GuidelineDocument";
 import { NoBrand } from "@/components/brand/NoBrand";
@@ -77,7 +78,9 @@ export default function PrintRoute() {
   return (
     <main className="flex flex-1 flex-col">
       <BrowserOnly fallback={<PageSkeleton />}>
-        <PrintPage />
+        <DemoAuthGate>
+          <PrintPage />
+        </DemoAuthGate>
       </BrowserOnly>
     </main>
   );

@@ -45,7 +45,14 @@ describe("ekspor JSON + impor (round-trip)", () => {
 
   it("berkas membawa app, schemaVersion, dan exportedAt", () => {
     const f = JSON.parse(toJSON(brand, "2026-12-01T00:00:00.000Z"));
-    expect(f).toMatchObject({ app: "rupa", schemaVersion: SCHEMA_VERSION, exportedAt: "2026-12-01T00:00:00.000Z" });
+    expect(f).toMatchObject({ app: "igen", schemaVersion: SCHEMA_VERSION, exportedAt: "2026-12-01T00:00:00.000Z" });
+  });
+
+  it("kompatibel mundur dengan berkas JSON ekspor lama (app: 'rupa')", () => {
+    const f = JSON.parse(toJSON(brand));
+    const legacy = importBrandFromJson(JSON.stringify({ ...f, app: "rupa" }));
+    expect(legacy.ok).toBe(true);
+    if (legacy.ok) expect(legacy.brand).toEqual(brand);
   });
 
   it("round-trip dua kali tetap stabil", () => {
@@ -59,7 +66,7 @@ describe("ekspor JSON + impor (round-trip)", () => {
     expect(importBrandFromJson("halo bukan json").ok).toBe(false);
   });
 
-  it("menolak JSON yang bukan ekspor RUPA", () => {
+  it("menolak JSON yang bukan ekspor IGEN", () => {
     expect(importBrandFromJson(JSON.stringify({ foo: 1 })).ok).toBe(false);
     expect(importBrandFromJson("null").ok).toBe(false);
   });

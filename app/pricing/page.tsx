@@ -6,8 +6,8 @@ import { PricingInteractive } from "@/components/billing/PricingInteractive";
 import { CreditCostList, PricingTable } from "@/components/billing/PricingTable";
 
 export const metadata: Metadata = {
-  title: "Harga — RUPA",
-  description: "Paket RUPA: Gratis, Brand Kit Pro sekali bayar, Starter, dan Pro. Edit manual selalu gratis.",
+  title: "Harga — IGEN",
+  description: "Paket IGEN: Gratis, Brand Kit Pro sekali bayar, Starter, dan Pro. Edit manual selalu gratis.",
 };
 
 export default function PricingPage() {

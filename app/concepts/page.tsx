@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BrowserOnly, PageSkeleton } from "@/components/BrowserOnly";
 import { ConceptsView } from "@/components/brand/ConceptsView";
 
-export const metadata: Metadata = { title: "Pilih Konsep · RUPA" };
+export const metadata: Metadata = { title: "Pilih Konsep · IGEN" };
 
 export default function ConceptsPage() {
   return (

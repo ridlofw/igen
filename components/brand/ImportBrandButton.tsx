@@ -1,6 +1,6 @@
 "use client";
 
-// Impor Brand Kit dari berkas .json hasil ekspor RUPA. Selalu gratis, di paket apa pun (Bagian 1.2).
+// Impor Brand Kit dari berkas .json hasil ekspor IGEN. Selalu gratis, di paket apa pun (Bagian 1.2).
 // Berkas dibaca & divalidasi di browser (importBrandFromJson); jika rusak, data yang ada tidak berubah.
 import { Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -21,7 +21,7 @@ export function ImportBrandButton({ className = "" }: { className?: string }) {
     setBusy(true);
     try {
       if (file.size > 5 * 1024 * 1024) {
-        setError("Berkas terlalu besar untuk berkas Brand Kit RUPA (maksimal 5 MB).");
+        setError("Berkas terlalu besar untuk berkas Brand Kit IGEN (maksimal 5 MB).");
         return;
       }
       const result = importBrandFromJson(await file.text());

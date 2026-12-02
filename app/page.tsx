@@ -1,4 +1,4 @@
-// Landing page RUPA (S10). Server component statis; hanya tombol "Coba contoh" yang client.
+// Landing page IGEN. Server component statis; hanya tombol "Coba contoh" yang client.
 import { Check, ClipboardList, Palette, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { TryExampleButton } from "@/components/billing/TryExampleButton";
@@ -33,7 +33,7 @@ export default function Home() {
         <p className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900">Untuk UMKM Indonesia</p>
         <h1 className="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-6xl">Brand dan konten usahamu, tampil kompak dan profesional</h1>
         <p className="max-w-2xl text-lg text-muted-foreground text-pretty">
-          RUPA membuatkan Brand Kit lengkap lewat beberapa pertanyaan mudah, lalu menjaga semua poster, caption, dan naskah video tetap senada. Tanpa skill desain, tanpa pusing menulis prompt.
+          IGEN membuatkan Brand Kit lengkap lewat beberapa pertanyaan mudah, lalu menjaga semua poster, caption, dan naskah video tetap senada. Tanpa skill desain, tanpa pusing menulis prompt.
         </p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <Link href="/wizard" className={ctaPrimary} data-testid="cta-start">
@@ -45,9 +45,9 @@ export default function Home() {
       </section>
 
       {/* 3 langkah */}
-      <section className="border-y bg-muted/40" aria-labelledby="langkah">
+      <section id="langkah" className="scroll-mt-16 border-y bg-muted/40" aria-labelledby="heading-langkah">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-14">
-          <h2 id="langkah" className="text-center text-2xl font-bold sm:text-3xl">Tiga langkah saja</h2>
+          <h2 id="heading-langkah" className="text-center text-2xl font-bold sm:text-3xl">Tiga langkah saja</h2>
           <ol className="grid gap-5 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
@@ -63,20 +63,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RUPA vs AI biasa */}
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-14" aria-labelledby="beda">
+      {/* IGEN vs AI biasa */}
+      <section id="beda" className="mx-auto flex w-full max-w-6xl scroll-mt-16 flex-col gap-6 px-4 py-14" aria-labelledby="heading-beda">
         <div className="flex flex-col gap-2 text-center">
-          <h2 id="beda" className="text-2xl font-bold sm:text-3xl">Apa bedanya dengan AI biasa?</h2>
-          <p className="text-muted-foreground">Gemini adalah mesinnya, RUPA adalah mobilnya: struktur, ingatan brand, dan hasil yang konsisten.</p>
+          <h2 id="heading-beda" className="text-2xl font-bold sm:text-3xl">Apa bedanya dengan AI biasa?</h2>
+          <p className="text-muted-foreground">Gemini adalah mesinnya, IGEN adalah mobilnya: struktur, ingatan brand, dan hasil yang konsisten.</p>
         </div>
         <div className="overflow-x-auto rounded-2xl border" data-testid="compare-table">
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
-            <caption className="sr-only">Perbandingan RUPA dengan AI chat biasa</caption>
+            <caption className="sr-only">Perbandingan IGEN dengan AI chat biasa</caption>
             <thead>
               <tr className="border-b bg-muted/50">
                 <th scope="col" className="px-4 py-3 font-semibold">Aspek</th>
                 <th scope="col" className="px-4 py-3 font-semibold">ChatGPT / Gemini biasa</th>
-                <th scope="col" className="px-4 py-3 font-semibold">RUPA</th>
+                <th scope="col" className="px-4 py-3 font-semibold">IGEN</th>
               </tr>
             </thead>
             <tbody>
@@ -97,10 +97,10 @@ export default function Home() {
       </section>
 
       {/* Harga */}
-      <section className="border-y bg-muted/40" aria-labelledby="harga">
+      <section id="harga" className="scroll-mt-16 border-y bg-muted/40" aria-labelledby="heading-harga">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-14">
           <div className="flex flex-col gap-2 text-center">
-            <h2 id="harga" className="text-2xl font-bold sm:text-3xl">Harga yang ramah kantong UMKM</h2>
+            <h2 id="heading-harga" className="text-2xl font-bold sm:text-3xl">Harga yang ramah kantong UMKM</h2>
             <p className="text-muted-foreground">Mulai gratis. Brand Kit cukup dibayar sekali. Kredit AI bisa diisi ulang {formatRupiah(TOPUP.price)} per {TOPUP.credits} kredit.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -139,7 +139,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
-        RUPA · Brand Kit &amp; Content Studio untuk UMKM · Proyek kuliah, pembayaran hanya simulasi (Mode Demo)
+        IGEN · Brand Kit &amp; Content Studio untuk UMKM · Proyek kuliah, pembayaran hanya simulasi (Mode Demo)
       </footer>
     </main>
   );

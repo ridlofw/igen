@@ -23,7 +23,7 @@ export function ConceptsView() {
     return (
       <div className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
         <h1 className="text-2xl font-bold">Belum ada konsep</h1>
-        <p className="text-muted-foreground">Jawab beberapa pertanyaan singkat dulu, nanti RUPA menyiapkan 3 konsep brand untukmu.</p>
+        <p className="text-muted-foreground">Jawab beberapa pertanyaan singkat dulu, nanti IGEN menyiapkan 3 konsep brand untukmu.</p>
         <Link href="/wizard" className={buttonVariants({ size: "lg", className: "h-12 px-5 text-base" })}>
           <Sparkles /> Mulai isi pertanyaan
         </Link>
@@ -57,7 +57,7 @@ export function ConceptsView() {
       <header className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2 text-sm">
           <Link href="/" className="inline-flex min-h-11 items-center font-bold tracking-[0.2em]">
-            RUPA
+            IGEN
           </Link>
           <Link href="/wizard" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-muted-foreground hover:bg-muted">
             <ArrowLeft className="size-4" aria-hidden /> Ubah jawaban

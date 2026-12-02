@@ -191,7 +191,8 @@ export function buildImagePrompt(input: {
 // Ide dari Studio Konten (S7) → Poster Studio. Ide S7 hanya ada di state React, jadi S8 menyimpannya
 // di kunci localStorage TERPISAH (bukan state Zustand → bentuk store tidak berubah).
 // ---------------------------------------------------------------------------
-export const LAST_IDEAS_KEY = "rupa-last-ideas";
+export const LAST_IDEAS_KEY = "igen-last-ideas";
+const LEGACY_IDEAS_KEY = "rupa-last-ideas";
 
 export type SavedIdea = {
   title: string;
@@ -213,7 +214,7 @@ export function saveLastIdeas(value: SavedIdeas): void {
 
 export function loadLastIdeas(brandId: string): SavedIdeas | null {
   try {
-    const raw = localStorage.getItem(LAST_IDEAS_KEY);
+    const raw = localStorage.getItem(LAST_IDEAS_KEY) ?? localStorage.getItem(LEGACY_IDEAS_KEY);
     if (!raw) return null;
     const v = JSON.parse(raw) as SavedIdeas;
     if (v?.brandId !== brandId || !Array.isArray(v.ideas) || v.ideas.length === 0) return null;

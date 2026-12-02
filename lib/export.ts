@@ -15,7 +15,8 @@ import type { StoredBrand } from "./store";
 import { LANGUAGE_LABEL, PLATFORM_LABEL } from "./wizard";
 
 export const SCHEMA_VERSION = 1;
-export const EXPORT_APP = "rupa";
+export const EXPORT_APP = "igen";
+export const LEGACY_EXPORT_APP = "rupa";
 
 // ---------------------------------------------------------------------------
 // Schema berkas JSON (envelope) — dipakai untuk validasi impor
@@ -33,7 +34,7 @@ const StoredBrandSchema = z.object({
 });
 
 export const BrandExportFile = z.object({
-  app: z.literal(EXPORT_APP),
+  app: z.union([z.literal(EXPORT_APP), z.literal(LEGACY_EXPORT_APP)]),
   schemaVersion: z.number().int(),
   exportedAt: z.string(),
   brand: StoredBrandSchema,
@@ -169,7 +170,7 @@ Selalu ikuti panduan ini.`;
 export function toCssVariables(brand: StoredBrand): string {
   const { kit, name } = brand;
   const colors = PALETTE_ROLES.map((r) => `  --brand-${ROLE_CSS[r]}: ${kit.visual.palette[r].toLowerCase()};`).join("\n");
-  return `/* Brand: ${safeComment(name)} — dibuat dengan RUPA */
+  return `/* Brand: ${safeComment(name)} — dibuat dengan IGEN */
 /* Muat font dari Google Fonts: ${kit.visual.headingFont} dan ${kit.visual.bodyFont}. */
 :root {
 ${colors}
@@ -184,7 +185,7 @@ export function toTailwindTokens(brand: StoredBrand): string {
   const { kit, name } = brand;
   const colors = PALETTE_ROLES.map((r) => `  --color-brand-${ROLE_CSS[r]}: ${kit.visual.palette[r].toLowerCase()};`).join("\n");
   const v3Colors = PALETTE_ROLES.map((r) => `     *     "brand-${ROLE_CSS[r]}": "${kit.visual.palette[r].toLowerCase()}",`).join("\n");
-  return `/* Brand: ${safeComment(name)} — dibuat dengan RUPA */
+  return `/* Brand: ${safeComment(name)} — dibuat dengan IGEN */
 /* Tailwind CSS 4: tempel di file CSS utama, setelah @import "tailwindcss". */
 /* Muat font dari Google Fonts: ${kit.visual.headingFont} dan ${kit.visual.bodyFont}. */
 @theme {
@@ -211,7 +212,7 @@ export function toCanvaList(brand: StoredBrand): string {
   const { kit, name } = brand;
   const colors = PALETTE_ROLES.map((r) => `${ROLE_LABEL[r]}: ${kit.visual.palette[r].toUpperCase()}`).join("\n");
   return `Brand Kit untuk Canva — ${name}
-(dibuat dengan RUPA)
+(dibuat dengan IGEN)
 
 WARNA (masukkan kode HEX ini ke Brand Kit Canva)
 ${colors}
@@ -252,16 +253,17 @@ export function toJSON(brand: StoredBrand, exportedAt: string = new Date().toISO
 
 export type ImportResult = { ok: true; brand: StoredBrand } | { ok: false; error: string };
 
-/** Impor berkas JSON hasil ekspor RUPA. Tidak pernah melempar error; pesan error berbahasa awam. */
+/** Impor berkas JSON hasil ekspor IGEN (mendukung format legacy RUPA). Tidak pernah melempar error; pesan error berbahasa awam. */
 export function importBrandFromJson(text: string): ImportResult {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
-    return { ok: false, error: "Berkas ini bukan file JSON yang valid. Pilih file .json hasil ekspor dari RUPA." };
+    return { ok: false, error: "Berkas ini bukan file JSON yang valid. Pilih file .json hasil ekspor dari IGEN." };
   }
-  if (!raw || typeof raw !== "object" || (raw as { app?: unknown }).app !== EXPORT_APP) {
-    return { ok: false, error: "Berkas ini bukan hasil ekspor RUPA. Pilih file .json yang diunduh dari menu Ekspor RUPA." };
+  const app = raw && typeof raw === "object" ? (raw as { app?: unknown }).app : undefined;
+  if (!raw || typeof raw !== "object" || (app !== EXPORT_APP && app !== LEGACY_EXPORT_APP)) {
+    return { ok: false, error: "Berkas ini bukan hasil ekspor IGEN. Pilih file .json yang diunduh dari menu Ekspor IGEN." };
   }
   const version = (raw as { schemaVersion?: unknown }).schemaVersion;
   if (version !== SCHEMA_VERSION) {
@@ -269,7 +271,7 @@ export function importBrandFromJson(text: string): ImportResult {
       ok: false,
       error:
         typeof version === "number" && version > SCHEMA_VERSION
-          ? "Berkas ini dibuat dengan RUPA versi yang lebih baru. Perbarui aplikasi lalu coba lagi."
+          ? "Berkas ini dibuat dengan IGEN versi yang lebih baru. Perbarui aplikasi lalu coba lagi."
           : "Versi berkas ini tidak dikenali, jadi tidak bisa diimpor.",
     };
   }

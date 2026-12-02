@@ -14,7 +14,7 @@ export function NoBrand() {
         Buat Brand Kit baru
       </Link>
       <div className="flex flex-col items-center gap-1">
-        <span className="text-sm text-muted-foreground">Punya berkas cadangan dari RUPA?</span>
+        <span className="text-sm text-muted-foreground">Punya berkas cadangan dari IGEN?</span>
         <ImportBrandButton />
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 // Ringkasan Brand Kit 1 halaman → PNG 1080×1920 (mesin ekspor S1: PosterCanvas + posterToPng).
-// Watermark "Dibuat dengan RUPA" berada DI DALAM node yang diekspor (paket Gratis).
+// Watermark "Dibuat dengan IGEN" berada DI DALAM node yang diekspor (paket Gratis).
 // Aturan S1: <img>/tanpa italic, font lewat fontVar(), node tampil mengecil lewat PosterCanvas.
 import { Download, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -149,7 +149,7 @@ function SummaryNode({ brand, watermark }: { brand: StoredBrand; watermark: bool
             letterSpacing: 1,
           }}
         >
-          Dibuat dengan RUPA
+          Dibuat dengan IGEN
         </div>
       )}
     </>
@@ -203,7 +203,7 @@ export function SummaryExport({ brand }: { brand: StoredBrand }) {
         )}
       </div>
       <p className="text-center text-sm text-muted-foreground">
-        {watermark ? "Paket Gratis: gambar diberi tulisan “Dibuat dengan RUPA”." : "Gambar tanpa watermark."} Ukuran 1080 × 1920 px.
+        {watermark ? "Paket Gratis: gambar diberi tulisan “Dibuat dengan IGEN”." : "Gambar tanpa watermark."} Ukuran 1080 × 1920 px.
       </p>
       {error && (
         <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">

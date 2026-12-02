@@ -154,7 +154,7 @@ function toneBlock(kit: BrandKit, a: WizardAnswers): string {
 - Kata yang DILARANG dipakai: ${v.wordsToAvoid.join(", ")}
 - Tagline utama: ${v.taglines[0]}
 - Hashtag brand: ${v.hashtags[0]}
-- Contoh kalimat yang sesuai tone: ${v.doExamples.join(" / ")}`;
+- Contoh nada (HANYA acuan gaya; jangan disalin atau diparafrasekan mentah ke tulisanmu): ${v.doExamples.join(" / ")}`;
 }
 
 export const CONTENT_SYSTEM = [
@@ -234,7 +234,7 @@ ${ideaBlock(input.idea, input.brief)}
 
 Tugas: tulis SATU caption untuk ${PLATFORM_NAME[input.platform]}.
 - caption: isi utama (TANPA ajakan beli di akhir dan TANPA hashtag). Kalimat pertama = hook. Panjang caption + cta sekitar ${len.hint}.
-- cta: satu kalimat ajakan bertindak yang jelas dan spesifik (mis. pesan lewat DM, klik link di bio, simpan, komentar).
+- cta: satu kalimat ajakan bertindak yang jelas dan spesifik (mis. pesan lewat DM, klik link di bio, simpan, komentar). Ajakan hanya boleh merujuk fitur ${PLATFORM_NAME[input.platform]}; jangan menyebut platform lain.
 - hashtags: 3-6 hashtag diawali #; hashtag PERTAMA harus hashtag brand ${kit.verbal.hashtags[0]}.
 - platform: "${input.platform}".
 - Gaya bahasa ${LABEL_BAHASA[a.language]}, nada ${kit.verbal.toneAdjectives.join(", ")}. Jangan memakai kata yang dilarang. Jangan menyebut harga, diskon, atau klaim yang tidak diberikan pemilik.`;
@@ -278,7 +278,7 @@ Tugas: tulis SATU naskah video pendek siap rekam di field-field JSON.
 - visual: arahan shot yang bisa direkam dengan HP (apa yang terlihat, sudut kamera sederhana). Pakai bahan yang pasti dimiliki usaha ini (produk, proses, pembeli), bukan properti mahal.
 - voiceOver: kalimat yang diucapkan di adegan itu. Satu adegan kira-kira maksimal ${maxWords(3)} kata untuk 3 detik, ${maxWords(5)} kata untuk 5 detik, ${maxWords(8)} kata untuk 8 detik (bicara santai ${SPEECH_WORDS_PER_SEC} kata per detik). Kosongkan ("") bila adegan tanpa suara.
 - onScreenText: teks singkat di layar, maks ${ON_SCREEN_MAX_WORDS} kata; kosongkan ("") bila tidak perlu.
-- Adegan terakhir menutup dengan ajakan bertindak. cta: satu kalimat ajakan yang jelas (mis. pesan lewat link di bio / DM).
+- Adegan terakhir menutup dengan ajakan bertindak. cta: satu kalimat ajakan yang jelas (mis. pesan lewat link di bio / DM) dan hanya merujuk fitur ${PLATFORM_NAME[input.platform]}, jangan menyebut platform lain.
 - caption: isi caption untuk diposting bersama video (TANPA hashtag dan TANPA mengulang CTA). hashtags: 3-6 hashtag diawali #; hashtag PERTAMA harus hashtag brand ${kit.verbal.hashtags[0]}.
 - audio: pilih SATU genre dari [${audio}], SATU suasana dari [${moods}], SATU tempo dari [${tempos}] yang cocok dengan tone brand. Jangan menulis judul lagu, nama artis, atau nama suara/tren audio tertentu di bagian mana pun (voiceOver, onScreenText, caption, dan lainnya).
 - platform: "${input.platform}". title: judul kerja video yang singkat.

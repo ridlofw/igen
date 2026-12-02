@@ -1,4 +1,4 @@
-# RUPA — aturan proyek
+# IGEN (d/h RUPA) — aturan proyek
 Brand Kit Generator + Content Studio untuk UMKM. Next.js App Router + TS + Tailwind + shadcn. Bahasa UI: Indonesia awam.
 ## Perintah
 - dev: npm run dev · build: npm run build · lint: npm run lint · test: npx vitest run

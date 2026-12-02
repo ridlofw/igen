@@ -17,10 +17,11 @@ export function TryExampleButton({ className }: { className?: string }) {
   function go() {
     if (busy) return;
     setBusy(true);
-    const { brands, addBrand, setActiveBrand, setConcepts } = useRupaStore.getState();
+    const { brands, addBrand, setActiveBrand, setConcepts, demoUser, demoLogin } = useRupaStore.getState();
     const answers = WizardAnswers.parse(exampleDraft());
     const existing = Object.values(brands).find((b) => b.name === answers.businessName && b.source === "mock");
     if (existing) {
+      if (!demoUser) demoLogin(existing.name);
       setActiveBrand(existing.id);
       router.push(`/brand/${existing.id}`);
       return;

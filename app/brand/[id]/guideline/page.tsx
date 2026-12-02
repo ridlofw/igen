@@ -4,6 +4,7 @@
 import { ArrowLeft, Printer } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { DemoAuthGate } from "@/components/auth/DemoAuthGate";
 import { BrowserOnly, PageSkeleton } from "@/components/BrowserOnly";
 import { ExportMenu } from "@/components/brand/ExportMenu";
 import { GuidelineDocument } from "@/components/brand/GuidelineDocument";
@@ -48,7 +49,9 @@ export default function GuidelineRoute() {
   return (
     <main className="flex flex-1 flex-col">
       <BrowserOnly fallback={<PageSkeleton />}>
-        <GuidelinePage />
+        <DemoAuthGate>
+          <GuidelinePage />
+        </DemoAuthGate>
       </BrowserOnly>
     </main>
   );

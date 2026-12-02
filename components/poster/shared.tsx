@@ -28,7 +28,7 @@ export interface PosterProps {
   productImage?: string | null;
   /** Logo (data URL). Tanpa logo: wordmark dari nama brand. */
   logo?: string | null;
-  /** Watermark "Dibuat dengan RUPA" di dalam poster (paket Gratis). */
+  /** Watermark "Dibuat dengan IGEN" di dalam poster (paket Gratis). */
   watermark: boolean;
   /** Lebar tampilan di layar (poster tetap dirender 1080 px). */
   displayWidth?: number;
@@ -358,7 +358,7 @@ export function Watermark() {
         letterSpacing: 1,
       }}
     >
-      Dibuat dengan RUPA
+      Dibuat dengan IGEN
     </div>
   );
 }

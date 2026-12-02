@@ -75,7 +75,7 @@ export function audioLabel(a: VideoAudio): string {
 
 /** Cara menemukan audio yang aman dipakai. Jenis & suasana saja; pencarian lagunya dilakukan pengguna di aplikasi. */
 export const AUDIO_TIP =
-  "RUPA hanya menyarankan jenis dan suasana audio, bukan judul lagu. Cari audio yang cocok di aplikasi " +
+  "IGEN hanya menyarankan jenis dan suasana audio, bukan judul lagu. Cari audio yang cocok di aplikasi " +
   "(untuk akun bisnis, pilih audio yang berlabel bebas hak cipta / pustaka musik bisnis) supaya videomu tidak disenyapkan.";
 
 // ---------------------------------------------------------------------------
@@ -294,7 +294,8 @@ export function toScriptMarkdown(script: VideoScript, opts: { brandName: string;
 // Naskah terakhir disimpan di localStorage (kunci terpisah, bentuk state Zustand tidak berubah) supaya naskah yang
 // sudah memotong kredit tidak hilang saat halaman dimuat ulang. Satu naskah per brand terakhir dibuat.
 // ---------------------------------------------------------------------------
-export const LAST_SCRIPT_KEY = "rupa-last-script";
+export const LAST_SCRIPT_KEY = "igen-last-script";
+const LEGACY_SCRIPT_KEY = "rupa-last-script";
 
 export type SavedScript = {
   brandId: string;
@@ -314,7 +315,7 @@ export function saveLastScript(value: SavedScript): void {
 
 export function loadLastScript(brandId: string): SavedScript | null {
   try {
-    const raw = localStorage.getItem(LAST_SCRIPT_KEY);
+    const raw = localStorage.getItem(LAST_SCRIPT_KEY) ?? localStorage.getItem(LEGACY_SCRIPT_KEY);
     if (!raw) return null;
     const v = JSON.parse(raw) as SavedScript;
     if (v?.brandId !== brandId || !["live", "mock", "fallback"].includes(v.source) || !(GOALS as readonly string[]).includes(v.goal)) return null;

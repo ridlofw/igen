@@ -7,7 +7,7 @@ import { Suspense, use, type ReactNode } from "react";
 import { browser } from "react-dom";
 
 function Gate({ children }: { children: ReactNode }) {
-  use(browser("Data RUPA disimpan di localStorage browser."));
+  use(browser("Data IGEN disimpan di localStorage browser."));
   return <>{children}</>;
 }
 

@@ -231,9 +231,14 @@ function Studio({ brand, brandOptions, onPickBrand }: { brand: StoredBrand; bran
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 sm:py-8">
       <header className="flex flex-col gap-3">
-        <Link href={`/brand/${brand.id}`} className="inline-flex min-h-11 items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" aria-hidden /> Kembali ke editor
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <Link href={`/brand/${brand.id}`} className="inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4" aria-hidden /> Kembali ke editor
+          </Link>
+          <Link href="/brands" className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            Semua Brand Kit
+          </Link>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Studio Konten</h1>

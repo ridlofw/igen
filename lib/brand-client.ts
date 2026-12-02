@@ -50,6 +50,9 @@ export async function postJson<T extends z.ZodType>(url: string, body: unknown, 
   }
   if (!res.ok) {
     const msg = (json as { error?: unknown })?.error;
+    if (res.status === 401) throw new FriendlyError("Sesi demo berakhir. Muat ulang halaman ini lalu masukkan kode akses lagi. Kreditmu tidak berkurang.");
+    if (res.status === 429) throw new FriendlyError("Terlalu banyak permintaan dalam waktu singkat. Tunggu sebentar lalu coba lagi. Kreditmu tidak berkurang.");
+    if (res.status === 503) throw new FriendlyError("Fitur AI sedang dimatikan oleh admin demo. Coba lagi nanti atau pakai contoh.");
     throw new FriendlyError(
       res.status === 400 && typeof msg === "string"
         ? `${msg} Periksa lagi jawabanmu.`

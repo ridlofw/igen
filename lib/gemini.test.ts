@@ -1,7 +1,7 @@
 // Uji logika router/retry/fallback/cache dengan klien palsu (tanpa memanggil API asli).
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FIXTURES } from "./fixtures";
-import { __testing, decide, generateJson, modelsFor, toModelJsonSchema } from "./gemini";
+import { __testing, decide, generateJson, modelsFor, searchGrounded, toModelJsonSchema } from "./gemini";
 import { BrandConceptLightSet, BrandConceptLightSetAI, Caption } from "./schemas";
 
 const ENV = {
@@ -200,5 +200,38 @@ describe("decide", () => {
     fakeClient(() => httpError(400));
     const r = await decide("caption", questions, { task: "score" });
     expect(r.source).toBe("fallback");
+  });
+});
+
+describe("searchGrounded", () => {
+  it("mengambil teks + url_citation unik yang https", async () => {
+    vi.stubEnv("MODEL_GROUNDING", "g0");
+    fakeClient(() => ({
+      status: "completed",
+      output_text: "Hasil ringkasan tren.",
+      steps: [
+        { type: "google_search_call", arguments: { queries: ["tren"] } },
+        {
+          type: "model_output",
+          content: [
+            {
+              type: "text",
+              text: "Hasil ringkasan tren.",
+              annotations: [
+                { type: "url_citation", title: "Media A", url: "https://a.example/1" },
+                { type: "url_citation", title: "Media A dup", url: "https://a.example/1" },
+                { type: "url_citation", title: "Non HTTPS", url: "http://b.example/2" },
+              ],
+            },
+          ],
+        },
+      ],
+    }));
+    const r = await searchGrounded("tren");
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.grounded).toBe(true);
+      expect(r.citations).toEqual([{ title: "Media A", url: "https://a.example/1" }]);
+    }
   });
 });

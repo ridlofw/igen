@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BrowserOnly, PageSkeleton } from "@/components/BrowserOnly";
 import { Wizard } from "@/components/wizard/Wizard";
 
-export const metadata: Metadata = { title: "Buat Brand Kit · RUPA" };
+export const metadata: Metadata = { title: "Buat Brand Kit · IGEN" };
 
 export default function WizardPage() {
   return (

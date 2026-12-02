@@ -165,7 +165,7 @@ export function Wizard() {
       <header className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2 text-sm">
           <Link href="/" className="inline-flex min-h-11 items-center font-bold tracking-[0.2em]">
-            RUPA
+            IGEN
           </Link>
           <span className="text-muted-foreground">
             Langkah {step + 1} dari {total}

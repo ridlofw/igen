@@ -257,9 +257,14 @@ export function BrandEditor({ brand }: { brand: StoredBrand }) {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:py-8">
       <header className="flex flex-col gap-3">
-        <Link href="/concepts" className="inline-flex items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" aria-hidden /> Pilihan konsep
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <Link href="/brands" className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground" data-testid="back-to-brands">
+            <ArrowLeft className="size-4" aria-hidden /> Semua Brand Kit
+          </Link>
+          <Link href="/concepts" className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            Pilihan konsep
+          </Link>
+        </div>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">{brand.name}</h1>
@@ -306,7 +311,7 @@ export function BrandEditor({ brand }: { brand: StoredBrand }) {
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-4">
-          <div role="tablist" aria-label="Bagian Brand Kit" className="sticky top-0 z-20 -mx-4 flex gap-1 overflow-x-auto border-b bg-background/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-2">
+          <div role="tablist" aria-label="Bagian Brand Kit" className="sticky top-14 z-20 -mx-4 flex gap-1 overflow-x-auto border-b bg-background/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-2">
             {TABS.map((t, i) => (
               <button
                 key={t.id}
@@ -334,7 +339,7 @@ export function BrandEditor({ brand }: { brand: StoredBrand }) {
           </div>
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-4">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-18">
           <h2 className="text-sm font-semibold text-muted-foreground">Pratinjau langsung</h2>
           <div className="mx-auto w-full max-w-sm lg:max-w-none">
             <BrandPreview brand={brand} />

@@ -130,13 +130,18 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 sm:py-8">
       <header className="flex flex-col gap-3">
-        <Link href={`/brand/${brand.id}`} className="inline-flex min-h-11 items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" aria-hidden /> Kembali ke editor
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <Link href={`/brand/${brand.id}`} className="inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4" aria-hidden /> Kembali ke editor
+          </Link>
+          <Link href="/brands" className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            Semua Brand Kit
+          </Link>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Naskah Video</h1>
-            <p className="text-sm text-muted-foreground">Naskah {SCRIPT_MIN_SEC}–{SCRIPT_MAX_SEC} detik yang bisa langsung direkam dengan HP. RUPA menulis naskahnya, bukan membuat videonya.</p>
+            <p className="text-sm text-muted-foreground">Naskah {SCRIPT_MIN_SEC}–{SCRIPT_MAX_SEC} detik yang bisa langsung direkam dengan HP. IGEN menulis naskahnya, bukan membuat videonya.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {brandOptions.length > 1 && (
@@ -381,7 +386,7 @@ function ScriptView({ brand, script, source, goal }: { brand: StoredBrand; scrip
       </div>
 
       <div className="flex flex-col gap-2 rounded-2xl border bg-card p-4" data-testid="checks">
-        <h3 className="text-sm font-semibold">Cek otomatis oleh RUPA</h3>
+        <h3 className="text-sm font-semibold">Cek otomatis oleh IGEN</h3>
         <ul className="flex flex-col gap-2">
           {checks.map((c) => (
             <li key={c.key} className="flex items-start gap-2 text-sm" data-check={c.key} data-ok={c.ok}>
@@ -396,7 +401,7 @@ function ScriptView({ brand, script, source, goal }: { brand: StoredBrand; scrip
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted-foreground">Kecepatan bicara dan batas kata adalah perkiraan RUPA, bukan aturan platform.</p>
+        <p className="text-xs text-muted-foreground">Kecepatan bicara dan batas kata adalah perkiraan IGEN, bukan aturan platform.</p>
       </div>
     </section>
   );

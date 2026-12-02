@@ -30,7 +30,7 @@ export function PricingTable() {
   return (
     <div className="overflow-x-auto rounded-2xl border" data-testid="pricing-table">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-        <caption className="sr-only">Perbandingan paket RUPA</caption>
+        <caption className="sr-only">Perbandingan paket IGEN</caption>
         <thead>
           <tr className="border-b bg-muted/50">
             <th scope="col" className="px-4 py-3 font-semibold">Fitur</th>

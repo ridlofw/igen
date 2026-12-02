@@ -294,3 +294,23 @@ TTS/voice over bonus **tidak dikerjakan atas permintaan user** (tidak ada `app/a
   - Pembelian Starter/Pro lewat tombol di `/pricing` hanya diuji lewat logika (unit test) dan plan diedit di localStorage; yang diklik asli: top-up dan Brand Kit Pro.
   - Kredit bulanan tidak di-reset otomatis tiap bulan (tidak ada backend/waktu langganan); ini simulasi.
 - **Catatan untuk sesi berikutnya:** S11: `app/spike/` + `public/spike/` masih ada; pertimbangkan menyembunyikan "Kembalikan ke paket Gratis" di deploy publik atau biarkan untuk demo ulang. Tombol AI baru wajib memakai `ensureCredits(CREDIT_COST.x)` dan memotong kredit setelah hasil non-fallback.
+
+---
+
+## S12a — Login Simulasi (A2), Navbar Workspace, Wadah Brand Kit (`/brands`), & Rebrand `RUPA` → `IGEN` — SELESAI 1 Des 2026
+- **Dibuat:**
+  - `components/auth/DemoLoginModal.tsx` — modal login simulasi (`Mode Demo`, tanpa password/server) dengan input nama opsional + tombol "Masuk cepat", mendeteksi jumlah Brand Kit tersimpan di browser, dan mengarahkan ke `/brands` bila login dilakukan dari `/`.
+  - `components/auth/DemoAuthGate.tsx` — pembungkus halaman workspace (`/brands`, `/brand/[id]`, `/brand/[id]/guideline`, `/brand/[id]/print`, `/studio/ideas`, `/studio/poster`, `/studio/video`) yang menampilkan ajakan Masuk Mode Demo saat `demoUser === null` tanpa menghapus Brand Kit tersimpan.
+  - `app/brands/page.tsx` + `components/brand/BrandsHub.tsx` — halaman wadah seluruh Brand Kit tersimpan (empty state ke Wizard / Contoh Kopi Senja / Impor JSON, kartu palet 5 warna, badge Aktif/Contoh, Buka Editor, Guideline, pintasan ke Ide & Caption / Poster / Naskah Video, Jadikan brand aktif, dan Hapus dengan konfirmasi 2 langkah).
+- **Diubah:**
+  - `lib/store.ts` (+ `lib/store.test.ts`): tambah `demoUser`, aksi `demoLogin`, `demoLogout`, `deleteBrand`; `addBrand` dan `importBrand` otomatis mengaktifkan `demoUser` bila belum login; migrasi key `localStorage` ke `"igen-store"` dengan fallback baca dari `"rupa-store"` dan `mergePersisted` untuk `demoUser`.
+  - `lib/ui-store.ts`: tambah state `loginOpen`, `openLogin`, `closeLogin`.
+  - `components/SiteNav.tsx` & `components/NavExtras.tsx`: navbar adaptif IGEN — sebelum login menampilkan `IGEN`, `Langkah` (`/#langkah`), `Beda` (`/#beda`), `Harga` (`/pricing`), `Masuk`, `Buat Brand Kit`; setelah login menampilkan `Brand Kit` (`/brands` + jumlah), dropdown `Studio Konten` (`Ide & Caption`, `Poster Studio`, `Naskah Video`), `Harga`, `CreditBadge`, chip user, `Keluar`, serta menu mobile responsif.
+  - `app/page.tsx`: tambah `scroll-mt-16` pada `#langkah`, `#beda`, `#harga` dan rebrand teks ke `IGEN`.
+  - `components/billing/TryExampleButton.tsx`: memastikan klik saat brand contoh sudah ada di store tetap mengaktifkan `demoLogin`.
+  - `components/brand/BrandEditor.tsx` & `components/studio/{IdeasStudio,PosterStudio,VideoStudio}.tsx`: tambah tautan kembali ke `/brands` (`Semua Brand Kit`); sesuaikan offset `sticky` editor (`top-14` / `lg:top-18`) terhadap navbar.
+  - **Rebrand `RUPA` → `IGEN`** di metadata & copy UI (`app/layout.tsx`, `app/pricing`, `app/unlock`, `app/wizard`, `app/concepts`, `BrowserOnly`, `PricingTable`, `ConceptsView`, `GuidelineDocument`, `ImportBrandButton`, `NoBrand`, `SummaryPoster`, `components/poster/shared.tsx`, `PosterStudio`, `VideoStudio`, `Wizard`, `lib/credits.ts`, `lib/video.ts`, `lib/guard.ts`, `lib/poster.ts`, `CLAUDE.md`). `lib/export.ts` (+ `lib/export.test.ts`) mengekspor `app: "igen"` sambil tetap menerima `app: "rupa"` saat impor; `lib/poster.ts` & `lib/video.ts` memakai `"igen-last-ideas"` / `"igen-last-script"` dengan fallback baca key `"rupa-last-*"`.
+- **Hasil uji:**
+  - `npx vitest run` **294/294** (16 file, termasuk test baru di `store.test.ts` & kompatibilitas legacy `"rupa"` di `export.test.ts`), `npx tsc --noEmit` bersih, `npm run lint` bersih, `npm run build` lulus (`/brands` statis).
+  - **Browser E2E (`next start -p 3200`, `AI_MODE=mock`, konteks bersih):** alur sebelum login (`/#langkah`, `/#beda`, tanpa menu workspace, zero teks `RUPA`) → gate `/brands` → login Mode Demo ("Sari Kopi") → muncul `Brand Kit` & dropdown `Studio Konten` → Coba contoh Kopi Senja → Editor (`/brands` back link) → Poster Studio (`Dibuat dengan IGEN`) → kartu di `/brands` → `Keluar` kembali ke `/` (data tetap aman saat `Masuk cepat`) → mobile `375×812` (`/`, `/brands`, menu hamburger) lolos tanpa horizontal overflow; 0 console error/warn, 204/204 network request 200/304. (Catatan: `evaluate_script` diblokir oleh aturan izin pengguna sehingga pengecekan horizontal fit memakai screenshot & `get_css_styles`.)
+  - **Belum di-commit:** perubahan sengaja dibiarkan di working tree karena masih ada perubahan S11 yang belum di-commit di beberapa file bersama.

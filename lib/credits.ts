@@ -24,7 +24,7 @@ export const EXPORT_LABEL: Record<ExportFormat, { label: string; hint: string }>
   summary_png: { label: "Ringkasan 1 halaman (PNG)", hint: "Untuk dibagikan ke WhatsApp / Instagram" },
   pdf: { label: "PDF Brand Guideline", hint: "Untuk percetakan, desainer, atau karyawan" },
   prompt_pack: { label: "AI Prompt Pack (.md)", hint: "Tempel ke ChatGPT, Gemini, atau Claude" },
-  json: { label: "Data Brand Kit (.json)", hint: "Cadangan; bisa diimpor ulang ke RUPA" },
+  json: { label: "Data Brand Kit (.json)", hint: "Cadangan; bisa diimpor ulang ke IGEN" },
   css: { label: "CSS variables (.css)", hint: "Untuk website atau toko online" },
   tailwind: { label: "Tailwind tokens (.css)", hint: "Untuk proyek Tailwind CSS 4" },
   canva: { label: "Daftar untuk Canva (.txt)", hint: "HEX dan nama font untuk Brand Kit Canva" },
@@ -38,7 +38,7 @@ export function canExport(plan: Plan, format: ExportFormat): boolean {
   return PAID_PLANS.includes(plan);
 }
 
-/** Ringkasan PNG diberi watermark "Dibuat dengan RUPA" hanya di paket Gratis. */
+/** Ringkasan PNG diberi watermark "Dibuat dengan IGEN" hanya di paket Gratis. */
 export function needsWatermark(plan: Plan): boolean {
   return plan === "gratis";
 }

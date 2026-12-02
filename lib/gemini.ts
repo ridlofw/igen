@@ -22,8 +22,21 @@ import { FIXTURES, type FixtureTask } from "./fixtures";
 // ---------------------------------------------------------------------------
 // Tipe publik
 // ---------------------------------------------------------------------------
-export type JsonTask = "concepts" | "expand" | "refine" | "ideas" | "caption" | "headlines" | "script";
+export type JsonTask = "concepts" | "expand" | "refine" | "ideas" | "caption" | "headlines" | "script" | "trends-live";
 export type DecisionTask = "score" | "trends-rank";
+
+export type GroundedCitation = { title: string; url: string };
+export type GroundedResult =
+  | {
+      ok: true;
+      text: string;
+      citations: GroundedCitation[];
+      grounded: boolean;
+      model: string;
+      latencyMs: number;
+      attempts: AttemptLog[];
+    }
+  | { ok: false; reason: string; latencyMs: number; attempts: AttemptLog[] };
 
 export type AttemptLog = {
   model: string;
@@ -361,6 +374,100 @@ export async function decide(
     }
   }
   return offline("fallback", attempts, "Decisions API gagal");
+}
+
+// ---------------------------------------------------------------------------
+// searchGrounded (Interactions API + google_search tool; S11 stretch)
+// ---------------------------------------------------------------------------
+function extractCitations(steps: readonly { type?: string; content?: unknown[] }[] | undefined): {
+  searched: boolean;
+  citations: GroundedCitation[];
+} {
+  const list = steps ?? [];
+  const searched = list.some((s) => s.type === "google_search_call");
+  const seen = new Set<string>();
+  const citations: GroundedCitation[] = [];
+  for (const step of list) {
+    if (step.type !== "model_output" || !Array.isArray(step.content)) continue;
+    for (const block of step.content as { type?: string; annotations?: unknown[] }[]) {
+      if (block.type !== "text" || !Array.isArray(block.annotations)) continue;
+      for (const ann of block.annotations as { type?: string; url?: string; title?: string }[]) {
+        if (ann.type !== "url_citation" || !ann.url || !ann.url.startsWith("https://") || seen.has(ann.url)) continue;
+        seen.add(ann.url);
+        let title = ann.title?.trim() || "";
+        if (!title) {
+          try {
+            title = new URL(ann.url).hostname;
+          } catch {
+            title = "Sumber";
+          }
+        }
+        citations.push({ title, url: ann.url });
+      }
+    }
+  }
+  return { searched, citations };
+}
+
+export async function searchGrounded(
+  prompt: string,
+  opts: { system?: string; budgetMs?: number } = {},
+): Promise<GroundedResult> {
+  const started = Date.now();
+  if (aiMode() !== "live") return { ok: false, reason: "mode mock", latencyMs: 0, attempts: [] };
+
+  const model = process.env.MODEL_GROUNDING;
+  if (!model) return { ok: false, reason: "MODEL_GROUNDING kosong", latencyMs: 0, attempts: [] };
+  const client = getClient();
+  if (!client) return { ok: false, reason: "GEMINI_API_KEY kosong", latencyMs: 0, attempts: [] };
+
+  const deadline = started + (opts.budgetMs ?? 25_000);
+  const attempts: AttemptLog[] = [];
+  const maxRetries = singleShot() ? 0 : MAX_RETRIES;
+
+  for (let attempt = 1; attempt <= 1 + maxRetries; attempt++) {
+    const left = deadline - Date.now();
+    if (left < MIN_ATTEMPT_MS) break;
+    const t0 = Date.now();
+    try {
+      const interaction = await client.interactions.create(
+        {
+          model,
+          input: prompt,
+          ...(opts.system ? { system_instruction: opts.system } : {}),
+          tools: [{ type: "google_search" }],
+          store: false,
+        },
+        { retries: { strategy: "none" }, timeout_ms: left },
+      );
+      if (interaction.status && interaction.status !== "completed") {
+        throw new OutputError(`status interaksi: ${interaction.status}`);
+      }
+      const text = interaction.output_text?.trim();
+      if (!text) throw new OutputError("output_text kosong");
+      const { searched, citations } = extractCitations(interaction.steps as { type?: string; content?: unknown[] }[] | undefined);
+      const ok: AttemptLog = { model, attempt, ok: true, ms: Date.now() - t0 };
+      attempts.push(ok);
+      log("grounding", ok);
+      return {
+        ok: true,
+        text,
+        citations,
+        grounded: searched || citations.length > 0,
+        model,
+        latencyMs: Date.now() - started,
+        attempts,
+      };
+    } catch (err) {
+      const info = err instanceof OutputError ? { status: err.status, retryable: false, message: err.message } : classify(err);
+      const fail: AttemptLog = { model, attempt, ok: false, ms: Date.now() - t0, status: info.status, error: info.message };
+      attempts.push(fail);
+      log("grounding", fail);
+      if (!info.retryable) break;
+      await sleep(Math.min(1000 * attempt, Math.max(0, deadline - Date.now() - MIN_ATTEMPT_MS)));
+    }
+  }
+  return { ok: false, reason: "Google Search grounding gagal", latencyMs: Date.now() - started, attempts };
 }
 
 // ---------------------------------------------------------------------------

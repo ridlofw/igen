@@ -237,7 +237,7 @@ export function GuidelineDocument({ brand, print = false }: { brand: StoredBrand
       </section>
 
       <footer className="text-xs text-muted-foreground">
-        Dibuat dengan RUPA · {new Date(brand.updatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+        Dibuat dengan IGEN · {new Date(brand.updatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
       </footer>
     </article>
   );

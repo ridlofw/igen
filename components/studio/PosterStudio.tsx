@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Chip, FieldLabel, inputClass } from "@/components/wizard/controls";
 import { FriendlyError } from "@/lib/brand-client";
 import { GOAL_INFO, GOALS, IdeaBrief, PLATFORM_LABEL, type Goal, type Platform } from "@/lib/content";
-import { CREDIT_COST, needsPosterWatermark } from "@/lib/credits";
+import { CREDIT_COST, needsPosterWatermark, PLANS } from "@/lib/credits";
 import { ensureCredits } from "@/lib/credits-gate";
 import {
   buildImagePrompt,
@@ -184,9 +184,14 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 sm:py-8">
       <header className="flex flex-col gap-3">
-        <Link href={`/brand/${brand.id}`} className="inline-flex min-h-11 items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" aria-hidden /> Kembali ke editor
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <Link href={`/brand/${brand.id}`} className="inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4" aria-hidden /> Kembali ke editor
+          </Link>
+          <Link href="/brands" className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            Semua Brand Kit
+          </Link>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Poster Studio</h1>
@@ -383,7 +388,8 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
       {/* ----------------------------------------------------------- Poster */}
       <section aria-label="Tiga poster" className="flex flex-col gap-3">
         <p className="text-sm text-muted-foreground">
-          Ketuk teks di poster untuk mengubahnya langsung. {watermark ? "Paket Gratis: poster diberi tulisan “Dibuat dengan RUPA”." : "Poster tanpa watermark."}
+          Ketuk teks di poster untuk mengubahnya langsung.{" "}
+          {watermark ? `Paket ${PLANS[plan].name}: poster diberi tulisan “Dibuat dengan IGEN” (hilang di Starter/Pro).` : "Poster tanpa watermark."}
         </p>
         <div className={`grid gap-6 ${size === "story" ? "sm:grid-cols-3" : "md:grid-cols-3"}`} data-testid="posters">
           {texts.map((t, i) => (
@@ -410,7 +416,7 @@ function Studio({ brand, brandOptions, onPickBrand, ideaParam }: { brand: Stored
         <div>
           <h2 className="text-base font-semibold">Belum punya foto produk?</h2>
           <p className="text-sm text-muted-foreground">
-            RUPA tidak membuat gambar. Salin prompt di bawah, tempel ke Gemini atau Meta AI, lalu unggah hasilnya sebagai foto produk di atas.
+            IGEN tidak membuat gambar. Salin prompt di bawah, tempel ke Gemini atau Meta AI, lalu unggah hasilnya sebagai foto produk di atas.
           </p>
         </div>
         <Button variant="outline" onClick={() => void copyPrompt()} className="h-11 gap-2 self-start px-4 text-sm" data-testid="copy-prompt">

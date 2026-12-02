@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RUPA",
+  title: "IGEN",
   description: "Brand Kit Generator + Content Studio untuk UMKM",
 };
 
